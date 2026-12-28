@@ -42,7 +42,8 @@ public static class VehicleSpawning
 
     public static Task<Vehicle?> SpawnAsync(string modelName) => SpawnAsync(Hashing.Joaat(modelName));
 
-    public static async Task<Vehicle?> SpawnAsync(uint hash)
+    // A caller that puts a plate on the vehicle itself turns issuePlate off.
+    public static async Task<Vehicle?> SpawnAsync(uint hash, bool issuePlate = true)
     {
         if (FreecamCamera.IsActive)
         {
@@ -53,6 +54,9 @@ public static class VehicleSpawning
         {
             return null;
         }
+
+        // Asked for up front, so the answer is usually here by the time the vehicle is.
+        var plate = issuePlate ? RavenPlates.IssueAsync(hash) : null;
 
         API.RequestModel(hash);
 
@@ -100,6 +104,11 @@ public static class VehicleSpawning
         var newVehicle = new Vehicle(newHandle);
 
         _previousVehicle = newVehicle.Handle;
+
+        if (plate is not null)
+        {
+            _ = RavenPlates.ApplyAsync(newVehicle.Handle, hash, plate);
+        }
 
         ReportSpawn(newVehicle.Handle);
 

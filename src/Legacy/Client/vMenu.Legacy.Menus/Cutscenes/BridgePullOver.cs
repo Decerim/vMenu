@@ -6,6 +6,7 @@ using vMenu.Enhanced.Data.Bullying;
 using vMenu.Enhanced.Events;
 using vMenu.Enhanced.MenuFramework;
 using vMenu.Enhanced.Menus.Bully;
+using vMenu.Enhanced.Menus.Vehicles;
 
 using NoClipState = vMenu.Enhanced.NoClip.NoClip;
 
@@ -259,6 +260,8 @@ internal static class BridgePullOver
                 Spawned[handle] = vehicle;
 
                 API.SetVehicleEngineOn(vehicle, false, true, false);
+
+                RavenPlates.Apply(vehicle, Streaming.Hash(model));
             }
 
             API.SetVehicleSiren(Spawned[TrevorsBike], true);

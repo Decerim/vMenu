@@ -44,17 +44,23 @@ public static class VehicleOptionTables
         new(6, MenuText.Key(Loc.VehicleOptions.TintGreen)),
     ];
 
-    // The position in the list is the value SetVehicleNumberPlateTextIndex wants. The first seven are
-    // the server's own designs, so their names come from PlateFormats rather than from the game.
-    public static IReadOnlyList<MenuText> PlateStyles { get; } =
+    // The game's own plates after the seven built in formats, for when raven_plates is not there to name them.
+    private static readonly IReadOnlyList<MenuText> GamePlates =
     [
-        .. PlateFormats.All.Select(format => MenuText.Literal(format.Name)),
         GameLabels.GameOrLiteral("CMOD_PLA_7", "Las Venturas"),
         GameLabels.GameOrLiteral("CMOD_PLA_8", "Liberty City"),
         GameLabels.GameOrLiteral("CMOD_PLA_9", "LS Car Meet"),
         GameLabels.GameOrLiteral("CMOD_PLA_10", "LS Panic"),
         GameLabels.GameOrLiteral("CMOD_PLA_11", "LS Pounders"),
         GameLabels.GameOrLiteral("CMOD_PLA_12", "Sprunk"),
+    ];
+
+    // The position in the list is the value SetVehicleNumberPlateTextIndex wants. Worked out on every read,
+    // because raven_plates can rename and add plates while the server runs.
+    public static IReadOnlyList<MenuText> PlateStyles =>
+    [
+        .. PlateFormats.Current.Select(format => MenuText.Literal(format.Name)),
+        .. GamePlates.Skip(PlateFormats.Current.Count - PlateFormats.BuiltIn.Count),
     ];
 
     // The position in a choice list holding this native value, or 0 when it is not there.

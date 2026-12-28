@@ -3,6 +3,7 @@ using System.Numerics;
 using CitizenFX.FiveM.Client;
 
 using vMenu.Enhanced.Data.Bullying;
+using vMenu.Enhanced.Menus.Vehicles;
 
 namespace vMenu.Enhanced.Menus.Bully;
 
@@ -106,6 +107,8 @@ internal static class ClownAttack
                 }
 
                 vans.Add(vehicle);
+
+                RavenPlates.Apply(vehicle, van);
 
                 Native.SetEntityAsMissionEntity(vehicle, true, true);
                 Native.SetVehicleDoorsLockedForAllPlayers(vehicle, true);
