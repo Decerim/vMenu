@@ -1,5 +1,6 @@
 using CitizenFX.FiveM.Client;
 
+using vMenu.Enhanced.BrokenNatives;
 using vMenu.Enhanced.Data.Ticks;
 using vMenu.Enhanced.Localization;
 using vMenu.Enhanced.Serialization;
@@ -7,7 +8,8 @@ using vMenu.Enhanced.Ticks;
 
 namespace vMenu.Enhanced.MenuFramework;
 
-/// <summary>Short messages stacked above the minimap, drawn by the NUI page rather than the game's feed.
+/// <summary>Short messages, handed to lation_ui when that resource is running. Without it they are stacked above
+/// the minimap by vMenu's own NUI page, and everything about anchoring and pausing below is for that page.
 /// Nothing here takes focus or waits for an answer, so the page needs no handshake. Where the stack
 /// sits depends on the safe zone and the map state, neither of which the page can see, so the client
 /// works it out and sends it once per notification.</summary>
@@ -89,6 +91,13 @@ public static class Notifications
             return;
         }
 
+        if (LationIsRunning())
+        {
+            NativeFixer.EmitLocal(LationNotification.Event, LationNotification.Build(Name(style), message, durationMs, source));
+
+            return;
+        }
+
         // Read once and sent with the message, so a notification raised during a pause is drawn the way the
         // ones already on screen are instead of waiting for the next poll to catch up.
         var paused = Native.IsPauseMenuActive();
@@ -97,6 +106,10 @@ public static class Notifications
 
         Watch(durationMs, paused);
     }
+
+    // Asked every time, so lation_ui being started, stopped or restarted takes effect on the next message.
+    private static bool LationIsRunning() =>
+        string.Equals(Native.GetResourceState(LationNotification.Resource), "started", StringComparison.OrdinalIgnoreCase);
 
     // An estimate, never the truth: the page owns the timers, and this side only needs to know when
     // watching is pointless. It rounds up on a repeat, and falls short only when messages arrive faster
