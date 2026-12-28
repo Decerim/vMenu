@@ -11,6 +11,41 @@
   // Deleting this file is fine. Every extra just goes back to being called "Extra 1", "Extra 2" and
   // so on.
 
+  "ht23legacychargerbb": {
+    "1": "1: Spotlights Down",
+    "2": "2: Spotlights Up",
+    "3": "3: Right Mirror Light",
+    "4": "4: Left Mirror Light",
+    "5": "5: Stage 3 Lighting",
+    "6": "6: Stage 2 Lighting",
+    "7": "7: Edge Cruise Lights",
+    "8": "8: Low Power Cruise",
+    "9": "9: Full Power Cruise",
+    "10": "10: Right Alley Lights",
+    "11": "11: Left Alley Lights",
+    "12": "12: Takedown Lights"
+  },
+  "ht23legacytahoebb": {
+    "1": "1: Spotlights Down",
+    "2": "2: Spotlights Up",
+    "3": "3: Edge Cruise Lights",
+    "4": "4: Right Alley Lights",
+    "5": "5: Left Alley Lights",
+    "6": "6: Stage 3 Lighting",
+    "7": "7: Stage 3 Rear Lights",
+    "8": "8: Left Mirror Lights",
+    "9": "9: Right Mirror Lights",
+    "10": "10: Stage 2 Rear Lights",
+    "11": "11: Stage 2 Lighting",
+    "12": "12: Takedown Lights"
+  },
+  "ht23legacyf150bb": {
+    "3": "3: Trailer Hitch"
+  },
+  "ht19legacyfpiubb": {
+    "1": "1: Spotlights Down",
+    "2": "2: Spotlights Up"
+  },
   "policecharger": {
     "1": "Push Bar",
     "2": "Push Bar Wrap",
