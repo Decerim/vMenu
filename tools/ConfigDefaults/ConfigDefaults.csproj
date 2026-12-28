@@ -24,8 +24,7 @@
                       ..\..\src\Enhanced\Server\vMenu.Enhanced.Permissions.Server\SupplementalModelKind.cs;
                       ..\..\src\Enhanced\Server\vMenu.Enhanced.Permissions.Server\ModelWhitelist.cs;
                       ..\..\src\Enhanced\Server\vMenu.Enhanced.Permissions.Server\VehicleCategories.cs;
-                      ..\..\src\Enhanced\Server\vMenu.Enhanced.Permissions.Server\PedCategories.cs;
-                      ..\..\src\Enhanced\Server\vMenu.Enhanced.Permissions.Server\WeaponCatalog.cs"
+                      ..\..\src\Enhanced\Server\vMenu.Enhanced.Permissions.Server\PedCategories.cs"
              LinkBase="Permissions" />
   </ItemGroup>
 </Project>

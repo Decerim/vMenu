@@ -34,7 +34,7 @@ You can restore a backup made on FiveM Enhanced on a FiveM Legacy server, and th
 
 ## What a backup holds
 
-Saved vehicles, peds, custom characters with their outfits and hair styles, weapon loadouts, all their categories, and every vMenu setting you changed. Plugin settings are not included, because plugins store those themselves.
+Saved vehicles, peds, custom characters with their outfits and hair styles, all their categories, and every vMenu setting you changed. Plugin settings are not included, because plugins store those themselves.
 
 ## Editing or combining backups
 

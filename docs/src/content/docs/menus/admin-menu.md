@@ -5,7 +5,7 @@ description: "The staff only menu in vMenu Enhanced, what each of its tools does
 
 The Admin menu is where every tool that only your staff team should touch now lives. Freezing somebody, carrying them somewhere, wiping stray vehicles, talking to the whole server, and pushing a permission refresh are all here, in one place, instead of scattered around the rest of vMenu.
 
-It sits near the top of the main menu, right under Staff Alerts.
+It sits at the top of the main menu.
 
 ## Nobody sees it unless you let them
 
@@ -31,8 +31,6 @@ Only the staff member who picked somebody up can put them down. If two of you re
 
 **See Private Messages** shows you a copy of every private message players send each other through the Online Players menu. It is off until you turn it on, and vMenu remembers your choice. Messages you send or receive yourself are not copied. Players are warned in the Send Message description that staff may read their messages.
 
-**Show Players In NoClip** is the same option that used to live in Miscellaneous Settings. It keeps showing the blip and the name of anybody flying around in noclip, who everybody else has them hidden from.
-
 ### Vehicles
 
 **Delete Vehicle** removes the vehicle in front of you, or the one you are sat in, whether you are driving it or only a passenger.
@@ -54,7 +52,7 @@ So what actually goes is the vehicles scripts put there and nobody is using, whi
 
 This option used to live in Miscellaneous Settings.
 
-**Send Announcement** puts a message on the screen of everybody on the server, wherever they happen to be. It uses the same banner as a staff alert, in blue rather than amber and headed ANNOUNCEMENT, so nobody mistakes the server talking for a player asking for help.
+**Send Announcement** puts a message on the screen of everybody on the server, wherever they happen to be. It is a blue banner headed ANNOUNCEMENT.
 
 **Scheduled Announcements** is where announcements that send themselves live. See [announcements.json](/vmenu/enhanced/configuration/announcements-json/).
 
@@ -115,10 +113,8 @@ For everybody else:
 | --- | --- |
 | Opening the menu, including plugin menus | Weather, time, snow and blackout |
 | Every feature that needs a permission, also through key bindings and commands | Bully effects staff put on them |
-| Speedometer, clock, minimap zoom key, finger pointing | Freeze, hold, teleport, kill and messages from staff |
+| Idle camera choice and keeping props on | Freeze, hold, teleport, kill and messages from staff |
 | `vmenu_ticks_overlay` and the developer outlines | Noclip that staff forced on or lent them |
-| Their own illuminated clothing, walking style, idle camera choice and keeping props on | Seeing other players' illuminated clothing |
-| Raising staff alerts | Death and join/leave messages, at their default |
 
 The server enforces it, a player cannot get around it by changing their own game files.
 

@@ -11,11 +11,6 @@ namespace vMenu.Enhanced.Menus.Weapons;
 // labels, which is already translated, or write the text out.
 internal static class WeaponNames
 {
-    // Deferred rather than resolved once, so a language change relabels it for free along with
-    // everything else.
-    internal static MenuText Display(string label, string fallback) =>
-        MenuText.From(() => Resolve(label, fallback));
-
     internal static string Resolve(string label, string fallback)
     {
         if (label.Length > 0 && API.DoesTextLabelExist(label))

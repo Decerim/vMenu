@@ -25,13 +25,10 @@ using vMenu.Enhanced.Menus.Players;
 using vMenu.Enhanced.Menus.Players.Appearance;
 using vMenu.Enhanced.Menus.Players.Character;
 using vMenu.Enhanced.Menus.Props;
-using vMenu.Enhanced.Menus.Teleport;
 using vMenu.Enhanced.Menus.Vehicles;
 using vMenu.Enhanced.Menus.Vehicles.Aircraft;
-using vMenu.Enhanced.Menus.Vehicles.AutoPilot;
 using vMenu.Enhanced.Menus.Vehicles.Mines;
 using vMenu.Enhanced.Menus.Weapons;
-using vMenu.Enhanced.Menus.Weapons.Saved;
 using vMenu.Enhanced.Menus.World;
 using vMenu.Enhanced.Permissions;
 using vMenu.Enhanced.Plugins;
@@ -41,7 +38,6 @@ using vMenu.Enhanced.Ticks;
 
 using AdminSettings = vMenu.Enhanced.Data.Configuration.Settings.Admin;
 using PersonalVehicleFeature = vMenu.Enhanced.Menus.Vehicles.Personal.PersonalVehicle;
-using StaffAlertsFeature = vMenu.Enhanced.Menus.Misc.StaffAlerts;
 
 namespace vMenu.Enhanced.Core;
 
@@ -84,19 +80,15 @@ public sealed class Main : IScript
 
         ServerActions.RegisterEventHandlers();
 
-        TeleportSync.RegisterEventHandlers();
         ClothingPresetSync.RegisterEventHandlers();
         VehicleExtraLabels.RegisterEventHandlers();
         AircraftWeaponConfig.RegisterEventHandlers();
         AircraftWeaponOwner.RegisterEventHandlers();
         VehicleMines.RegisterEventHandlers();
-        LocationBlipSync.RegisterEventHandlers();
 
         PedModelSync.RegisterEventHandlers();
 
         WeaponSync.RegisterEventHandlers();
-
-        WalkingStyleSync.RegisterEventHandlers();
 
         NotificationEvents.RegisterEventHandlers();
 
@@ -160,59 +152,29 @@ public sealed class Main : IScript
         EveryoneIgnoresPlayer.Toggle.Initialize();
         PlayerNeverWanted.Toggle.Initialize();
         PlayerIntoxication.Initialize();
-        PedIlluminatedClothing.Initialize();
         PedKeepProps.Initialize();
-        PedWalkingStyle.Initialize();
         VehicleGodMode.Initialize();
         VehicleKeepClean.Initialize();
-        VehicleEngine.Initialize();
-        VehiclePerformance.Initialize();
-        VehicleFreeze.Toggle.Initialize();
-        VehicleVisibility.Initialize();
-        VehicleTurbulence.Initialize();
-        VehicleAnchor.Toggle.Initialize();
         AircraftWeapons.Initialize();
         VehicleMines.Initialize();
-        VehicleRadio.Initialize();
         PersonalVehicleFeature.Initialize();
-        VehicleAutoPilot.Initialize();
-        PathRecorder.Initialize();
 
-        WeaponUnlimitedAmmo.Initialize();
-        WeaponNoReload.Initialize();
-        ParachuteOptions.Initialize();
         CharacterRespawn.Initialize();
-        WeaponLoadoutRespawn.Initialize();
 
         NoClip.NoClip.EntityReleased += _ => ReapplyPlayerToggles();
         Freecam.Freecam.EntityReleased += _ => ReapplyPlayerToggles();
 
-        TeleportKeyBinding.Initialize();
         VisorKeyBinding.Initialize();
-        VehicleEngineKeyBinding.Initialize();
-        MinimapControls.Initialize();
-        HudVisibility.Initialize();
-        VisionModes.Initialize();
         TimecycleState.Initialize();
-        LocationBlips.Initialize();
         SpawnedProps.Initialize();
         PropPlacement.Initialize();
         PropPreview.Initialize();
-        FingerPointing.Initialize();
-        Speedometer.Initialize();
-        LocationDisplay.Initialize();
         ClearArea.Initialize();
-        PlayerPresence.Initialize();
-        PlayerBlipsDebugCommands.Initialize();
 
         PlayerPushEvents.Initialize();
         AdminPushEvents.Initialize();
-        StaffAlertsFeature.Initialize();
         BullyReceiver.Initialize();
         CutscenePlayer.Initialize();
-
-        DeathNotifications.Initialize();
-        JoinLeaveNotifications.Initialize();
 
         UpdateNotice.Initialize();
         CommandReplies.Initialize();
@@ -224,17 +186,13 @@ public sealed class Main : IScript
             await API.Yield();
         }
 
-        TeleportSync.Request();
         ClothingPresetSync.Request();
         VehicleExtraLabels.Request();
         AircraftWeaponConfig.Request();
-        LocationBlipSync.Request();
 
         PedModelSync.Request();
 
         WeaponSync.Request();
-
-        WalkingStyleSync.Request();
 
         UpdateNotice.Request();
 
@@ -247,7 +205,6 @@ public sealed class Main : IScript
         PluginHost.AnnounceReady();
 
         await CharacterRespawn.ApplyOnJoinAsync();
-        await WeaponLoadoutRespawn.RestoreOnJoinAsync();
     }
 
     private static void ReapplyPlayerToggles()

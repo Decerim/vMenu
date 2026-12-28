@@ -1,6 +1,5 @@
 using System.Text;
 
-using vMenu.Enhanced.Actions.Server.Handlers;
 using vMenu.Enhanced.Configuration.Server;
 using vMenu.Enhanced.Data.World;
 using vMenu.Enhanced.Logging;
@@ -13,21 +12,17 @@ public static class IntegrationSnapshots
 {
     private const int ForecastCount = 6;
 
-    private const int MaxTeleportsBytes = 224 * 1024;
-
     private static volatile string _status = "{}";
 
     private static volatile string _players = "{\"count\":0,\"players\":[]}";
 
     private static volatile string _map = "{\"count\":0,\"players\":[]}";
 
-    private static volatile string _blips = "{\"alwaysOn\":[],\"toggleable\":[]}";
+    private const string NoBlips = "{\"alwaysOn\":[],\"toggleable\":[]}";
 
     private static volatile string _world = "{}";
 
-    private static volatile string _teleports = "{\"categories\":[]}";
-
-    private static string _teleportsSource = "";
+    private const string NoTeleports = "{\"categories\":[]}";
 
     private static volatile string _worldSignature = "";
 
@@ -39,13 +34,13 @@ public static class IntegrationSnapshots
 
     public static string Map => _map;
 
-    public static string Blips => _blips;
+    public static string Blips => NoBlips;
 
     public static string World => _world;
 
     public static string Buckets => RoutingBuckets.Payload;
 
-    public static string Teleports => _teleports;
+    public static string Teleports => NoTeleports;
 
     public static string WorldSignature => _worldSignature;
 
@@ -62,28 +57,6 @@ public static class IntegrationSnapshots
         var world = WorldSnapshot.Capture(ForecastCount);
         _world = ServerJson.Serialize(world);
         _worldSignature = Signature(world);
-
-        _blips = LocationBlipActions.Payload;
-
-        var teleports = TeleportActions.Payload;
-        if (!ReferenceEquals(teleports, _teleportsSource))
-        {
-            _teleportsSource = teleports;
-            _teleports = Wrap(teleports);
-        }
-    }
-
-    // Capping on size, too big of a list won't be shared.
-    private static string Wrap(string teleports)
-    {
-        if (Encoding.UTF8.GetByteCount(teleports) > MaxTeleportsBytes)
-        {
-            Log.Warning("[Integration] The teleport locations are too large to share with the integration, so its teleport list stays empty.");
-
-            return "{\"categories\":[]}";
-        }
-
-        return "{\"categories\":" + teleports + "}";
     }
 
     private static string Signature(WorldSnapshot world) =>

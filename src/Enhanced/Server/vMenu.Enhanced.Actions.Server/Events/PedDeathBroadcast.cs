@@ -1,8 +1,6 @@
-using System.Globalization;
 
 using CitizenFX.FiveM.Server;
 
-using vMenu.Enhanced.Data.Deaths;
 using vMenu.Enhanced.Data.Logging;
 using vMenu.Enhanced.Logging;
 using vMenu.Enhanced.Players.Server;
@@ -77,23 +75,6 @@ public static class PedDeathBroadcast
                 killer is null ? "died." : "was killed by",
                 WebhookActor.For(victim.ServerId, victim.Name),
                 killer is null ? null : WebhookActor.For(killer.ServerId, killer.Name));
-        }
-
-        var victimId = victim.ServerId.ToString(CultureInfo.InvariantCulture);
-        var killerId = killer is null ? string.Empty : killer.ServerId.ToString(CultureInfo.InvariantCulture);
-        var killerName = killer?.Name ?? string.Empty;
-        var causeHash = cause.ToString(CultureInfo.InvariantCulture);
-
-        foreach (var player in players)
-        {
-            API.EmitClient(
-                player.ServerId,
-                DeathEvents.Announce,
-                victimId,
-                victim.Name,
-                killerId,
-                killerName,
-                causeHash);
         }
     }
 }

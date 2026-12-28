@@ -86,14 +86,12 @@ public class CoreServer : IScript
         ConfigurationExampleFile.Write();
         PermissionsExampleFile.Write();
 
-        WalkingStyles.Load();
         WeaponComponentCatalog.Load();
 
         PermissionsSync.RegisterEventHandlers();
         ServerConfig.AddEventListenerFor([Admin.StaffOnly], () => PermissionsSync.RefreshAll());
         PedCategories.RegisterEventHandlers();
         WeaponCatalog.RegisterEventHandlers();
-        WalkingStyles.RegisterEventHandlers();
 
         VehicleActions.Register();
         VehicleSpawnActions.Register();
@@ -101,14 +99,11 @@ public class CoreServer : IScript
         AircraftWeaponActions.Register();
         PropSpawnActions.Register();
         PersonalVehicleActions.Register();
-        TeleportActions.Register();
-        LocationBlipActions.Register();
         ClothingPresetActions.Register();
         WorldActions.Register();
         OnlinePlayerActions.Register();
         BullyActions.Register();
         CutsceneActions.Register();
-        StaffAlertActions.Register();
         PrivateMessageCopies.Register();
         AdminActions.Register();
         AnnouncementSchedule.Register();
@@ -121,7 +116,6 @@ public class CoreServer : IScript
         VehicleMineBroadcast.Register();
         PlayerNoClipState.Register();
         PlayerFreecamState.Register();
-        PlayerPresenceBroadcast.Register();
         PersonalVehicleBroadcast.Register();
         JoinLeaveBroadcast.Register();
 

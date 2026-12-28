@@ -296,8 +296,6 @@ public static class PlayerIntoxication
             API.ResetPedMovementClipset(API.PlayerPedId(), BlendSeconds);
             API.RemoveClipSet(Intoxication.DrunkWalk);
 
-            await PedWalkingStyle.ReapplyAsync();
-
             return;
         }
 

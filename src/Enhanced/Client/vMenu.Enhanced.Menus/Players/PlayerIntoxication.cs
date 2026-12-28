@@ -293,8 +293,6 @@ public static class PlayerIntoxication
             Native.ResetPedMovementClipset(Native.PlayerPedId(), BlendSeconds);
             Native.RemoveClipSet(Intoxication.DrunkWalk);
 
-            await PedWalkingStyle.ReapplyAsync();
-
             return;
         }
 

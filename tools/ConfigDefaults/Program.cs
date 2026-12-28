@@ -30,7 +30,6 @@ try
     ModelWhitelist.Load(Read(ModelWhitelist.ConfigFile));
     VehicleCategories.Load(Read(VehicleCategories.ConfigFile));
     PedCategories.Load(Read(PedCategories.ConfigFile));
-    WeaponCatalog.Load(Read(WeaponCatalog.ConfigFile));
 
     var suffix = ready ? string.Empty : ExampleFile.Extension;
 

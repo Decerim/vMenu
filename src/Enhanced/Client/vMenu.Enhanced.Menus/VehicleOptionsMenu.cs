@@ -119,36 +119,6 @@ public sealed class VehicleOptionsMenu : MenuDefinition
             VehicleOptionsPermissions.Windows,
             WindowsSection.Build));
 
-        menu.Entries.Add(Section(
-            Loc.VehicleOptions.Engine,
-            Loc.VehicleOptions.EngineSubtitle,
-            VehicleOptionsPermissions.Engine,
-            EngineSection.Build));
-
-        menu.Entries.Add(Section(
-            Loc.VehicleOptions.Handling,
-            Loc.VehicleOptions.HandlingSubtitle,
-            VehicleOptionsPermissions.Handling,
-            HandlingSection.Build));
-
-        menu.Entries.Add(Section(
-            Loc.VehicleOptions.Damage,
-            Loc.VehicleOptions.DamageSubtitle,
-            VehicleOptionsPermissions.Damage,
-            DamageSection.Build));
-
-        menu.Entries.Add(Section(
-            Loc.VehicleOptions.Aircraft,
-            Loc.VehicleOptions.AircraftSubtitle,
-            VehicleOptionsPermissions.Aircraft,
-            AircraftBoatSection.Build));
-
-        menu.Entries.Add(Section(
-            Loc.VehicleOptions.Radio,
-            Loc.VehicleOptions.RadioSubtitle,
-            VehicleOptionsPermissions.Radio,
-            RadioSection.Build));
-
         menu.Entries.Add(new ConfirmButtonEntry(Loc.VehicleOptions.DeleteVehicle)
         {
             ConfirmationDescription = MenuText.Key(Loc.VehicleOptions.DeleteVehicleConfirm),

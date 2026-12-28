@@ -20,8 +20,8 @@ public static class PermissionsSync
     // Call before building menus.
     public static void RegisterEventHandlers()
     {
-        Script.EventHandlers[PermissionEvents.Set] += new Action<object, object, object, object, object, object>((a, b, c, d, e, f) =>
-            OnPermissionsReceived(Payload.Strings(a), Payload.Strings(b), Payload.Strings(c), Payload.Strings(d), Payload.Strings(e), Payload.Strings(f)));
+        Script.EventHandlers[PermissionEvents.Set] += new Action<object, object, object, object, object>((a, b, c, d, e) =>
+            OnPermissionsReceived(Payload.Strings(a), Payload.Strings(b), Payload.Strings(c), Payload.Strings(d), Payload.Strings(e)));
 
         RequestPermissions();
     }
@@ -50,16 +50,14 @@ public static class PermissionsSync
         string[] whitelistedVehicles,
         string[] categorisedVehicles,
         string[] vehicleCategories,
-        string[] whitelistedPeds,
-        string[] whitelistedWeapons)
+        string[] whitelistedPeds)
     {
         // Model data first, so the single change notification sees consistent state.
         ClientVehiclePermissions.ApplyWhitelistedVehicleModels(whitelistedVehicles);
         ClientVehiclePermissions.ApplyCustomCategories(categorisedVehicles, vehicleCategories);
         ClientPedPermissions.ApplyWhitelistedPedModels(whitelistedPeds);
-        ClientWeaponPermissions.ApplyWhitelistedWeapons(whitelistedWeapons);
         ClientPermissions.ApplyPermissions(granted);
 
-        Log.Debug($"[Permissions] Received {granted.Length} permission(s), {whitelistedVehicles.Length} whitelisted vehicle(s), {categorisedVehicles.Length} categorised vehicle(s), {whitelistedPeds.Length} whitelisted ped(s) and {whitelistedWeapons.Length} whitelisted weapon(s).");
+        Log.Debug($"[Permissions] Received {granted.Length} permission(s), {whitelistedVehicles.Length} whitelisted vehicle(s), {categorisedVehicles.Length} categorised vehicle(s) and {whitelistedPeds.Length} whitelisted ped(s).");
     }
 }

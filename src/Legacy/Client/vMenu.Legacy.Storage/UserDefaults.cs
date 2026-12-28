@@ -25,12 +25,6 @@ public static class UserDefaults
     public static BoolDefault MiscDisableVehicleIdleCamera { get; } =
         new("miscDisableVehicleIdleCamera") { Default = false };
 
-    public static BoolDefault MiscFingerPointing { get; } =
-        new("miscFingerPointing") { Default = true };
-
-    public static BoolDefault MiscHideStaffAlerts { get; } =
-        new("miscHideStaffAlerts") { Default = false };
-
     public static BoolDefault AdminSeePrivateMessages { get; } =
         new("adminSeePrivateMessages") { Default = false };
 
@@ -40,60 +34,6 @@ public static class UserDefaults
 
     public static BoolDefault DisplayRightAlignMenu { get; } =
         new("displayRightAlignMenu") { Default = true };
-
-    public static BoolDefault DisplayDeathNotifications { get; } =
-        new("displayDeathNotifications") { Default = true };
-
-    public static BoolDefault DisplayJoinLeaveNotifications { get; } =
-        new("displayJoinLeaveNotifications") { Default = true };
-
-    public static BoolDefault DisplayShowPlayerBlips { get; } =
-        new("displayShowPlayerBlips") { Default = true };
-
-    public static BoolDefault DisplayShowOverheadNames { get; } =
-        new("displayShowOverheadNames") { Default = true };
-
-    public static BoolDefault DisplaySeeNoClipPlayers { get; } =
-        new("displaySeeNoClipPlayers") { Default = true };
-
-    public static IntDefault DisplayMinimapAction { get; } =
-        new("displayMinimapAction") { Default = 1 };
-
-    public static IntDefault DisplayMinimapZoom { get; } =
-        new("displayMinimapZoom") { Default = 5 };
-
-    public static BoolDefault DisplayMinimapAlwaysOn { get; } =
-        new("displayMinimapAlwaysOn") { Default = false };
-
-    public static IntDefault DisplaySpeedometer { get; } =
-        new("displaySpeedometer") { Default = 3 };
-
-    public static IntDefault DisplaySpeedometerPosition { get; } =
-        new("displaySpeedometerPosition") { Default = 0 };
-
-    public static BoolDefault DisplayShowLocation { get; } =
-        new("displayShowLocation") { Default = true };
-
-    public static BoolDefault DisplayShowCoordinates { get; } =
-        new("displayShowCoordinates") { Default = false };
-
-    public static BoolDefault DisplayVehicleHealth { get; } =
-        new("displayVehicleHealth") { Default = false };
-
-    public static BoolDefault DisplayWeatherForecast { get; } =
-        new("displayWeatherForecast") { Default = true };
-
-    public static BoolDefault DisplayShowTime { get; } =
-        new("displayShowTime") { Default = true };
-
-    public static BoolDefault DisplayLocationBlips { get; } =
-        new("displayLocationBlips") { Default = true };
-
-    public static IntDefault DisplayWeatherForecastStyle { get; } =
-        new("displayWeatherForecastStyle") { Default = 1 };
-
-    public static IntDefault DisplayTemperatureUnit { get; } =
-        new("displayTemperatureUnit") { Default = 0 };
 
     #endregion
 
@@ -148,14 +88,6 @@ public static class UserDefaults
 
     public static BoolDefault PlayerNeverWanted { get; } = new("playerNeverWanted") { Default = false };
 
-    // Stored rather than read back off the ped, because the game offers no way to ask which clip set a
-    // ped is using. It is also why this survives a model change: nothing else remembers.
-    public static StringDefault PlayerWalkingStyle { get; } =
-        new("playerWalkingStyle") { Default = string.Empty };
-
-    // 0 off, 1 solid, 2 fade, 3 flash.
-    public static IntDefault PlayerClothingGlow { get; } = new("playerClothingGlow") { Default = 0 };
-
     public static BoolDefault PlayerIntoxication { get; } = new("playerIntoxication") { Default = false };
 
     public static BoolDefault PlayerIntoxicationDrugged { get; } = new("playerIntoxicationDrugged") { Default = false };
@@ -195,42 +127,8 @@ public static class UserDefaults
 
     public static BoolDefault VehicleKeepClean { get; } = new("vehicleKeepClean") { Default = false };
 
-    public static BoolDefault VehicleEngineAlwaysOn { get; } =
-        new("vehicleEngineAlwaysOn") { Default = false };
-
-    public static BoolDefault VehiclePowerMultiplierEnabled { get; } =
-        new("vehiclePowerMultiplierEnabled") { Default = false };
-
-    public static IntDefault VehiclePowerMultiplier { get; } =
-        new("vehiclePowerMultiplier") { Default = 2 };
-
-    public static BoolDefault VehicleTorqueMultiplierEnabled { get; } =
-        new("vehicleTorqueMultiplierEnabled") { Default = false };
-
-    public static IntDefault VehicleTorqueMultiplier { get; } =
-        new("vehicleTorqueMultiplier") { Default = 2 };
-
-    // Percentages, where 100 is the amount the game ships with.
-    public static IntDefault VehicleHeliTurbulence { get; } =
-        new("vehicleHeliTurbulence") { Default = 100 };
-
-    public static IntDefault VehiclePlaneTurbulence { get; } =
-        new("vehiclePlaneTurbulence") { Default = 100 };
-
-    public static BoolDefault VehicleAnchorBoat { get; } =
-        new("vehicleAnchorBoat") { Default = false };
-
     public static BoolDefault VehicleDeleteRemovedDoors { get; } =
         new("vehicleDeleteRemovedDoors") { Default = false };
-
-    public static BoolDefault VehicleDefaultRadioEnabled { get; } =
-        new("vehicleDefaultRadioEnabled") { Default = false };
-
-    public static StringDefault VehicleDefaultRadioStation { get; } =
-        new("vehicleDefaultRadioStation") { Default = "OFF" };
-
-    public static StringDefault VehicleBlockedRadioStations { get; } =
-        new("vehicleBlockedRadioStations") { Default = string.Empty };
 
     public static BoolDefault PersonalVehicleBlip { get; } = new("personalVehicleBlip") { Default = true };
 
@@ -266,14 +164,6 @@ public static class UserDefaults
 
     #endregion
 
-    #region Teleport
-
-    // 0 nothing, 1 to the waypoint, 2 to typed coordinates. Stored whether or not the server grants the
-    // matching permission, and the key checks that when it is pressed.
-    public static IntDefault TeleportKeyAction { get; } = new("teleportKeyAction") { Default = 0 };
-
-    #endregion
-
     #region Developer Features
 
     // Stored regardless of the DeveloperFeatures.Enabled convar. The overlay's tick condition carries
@@ -303,61 +193,6 @@ public static class UserDefaults
     // Deliberately outside the Developer Features region, gated by neither its convar nor a permission:
     // the panel only names vMenu's own loops, and its toggle command is open to everyone.
     public static BoolDefault TicksOverlay { get; } = new("ticksOverlay") { Default = false };
-
-    #endregion
-
-    #region Pointing Debug
-
-    // Outside the Developer Features region for the same reason TicksOverlay is. Its toggle command is
-    // open to everyone, so a player who left it on gets it back wherever they play.
-    public static BoolDefault PointingDebug { get; } = new("pointingDebug") { Default = false };
-
-    #endregion
-
-    #region Weapons
-
-    public static BoolDefault WeaponsUnlimitedAmmo { get; } = new("weaponsUnlimitedAmmo") { Default = false };
-
-    public static BoolDefault WeaponsNoReload { get; } = new("weaponsNoReload") { Default = false };
-
-    public static BoolDefault WeaponsAutoEquipParachute { get; } = new("weaponsAutoEquipParachute") { Default = false };
-
-    public static BoolDefault WeaponsUnlimitedParachutes { get; } = new("weaponsUnlimitedParachutes") { Default = false };
-
-    public static BoolDefault WeaponLoadoutOnRespawn { get; } = new("weaponLoadoutOnRespawn") { Default = false };
-
-    // The only preference here that starts on. Changing ped has always kept the player's weapons, so
-    // defaulting this off would take something away from everybody who upgrades.
-    public static BoolDefault WeaponsKeepOnPedChange { get; } = new("weaponsKeepOnPedChange") { Default = true };
-
-    // A name rather than the loadout itself, so renaming or replacing one keeps the choice pointing at
-    // the right thing.
-    public static StringDefault WeaponLoadoutDefaultName { get; } =
-        new("weaponLoadoutDefaultName") { Default = string.Empty };
-
-    #endregion
-
-    #region Auto Pilot
-
-    public static StringDefault AutoPilotVehicleProfile { get; } =
-        new("autoPilotVehicleProfile") { Default = string.Empty };
-
-    public static StringDefault AutoPilotPlaneProfile { get; } =
-        new("autoPilotPlaneProfile") { Default = string.Empty };
-
-    public static StringDefault AutoPilotBoatProfile { get; } =
-        new("autoPilotBoatProfile") { Default = string.Empty };
-
-    public static StringDefault AutoPilotHeliProfile { get; } =
-        new("autoPilotHeliProfile") { Default = string.Empty };
-
-    public static IntDefault AutoPilotStopAction { get; } = new("autoPilotStopAction") { Default = 0 };
-
-    public static IntDefault AutoPilotCruiseSpeed { get; } = new("autoPilotCruiseSpeed") { Default = 0 };
-
-    public static IntDefault AutoPilotPathSpacing { get; } = new("autoPilotPathSpacing") { Default = 25 };
-
-    public static BoolDefault AutoPilotAutoRecord { get; } = new("autoPilotAutoRecord") { Default = true };
 
     #endregion
 
@@ -427,22 +262,7 @@ public static class UserDefaults
         Language,
         MiscDisableIdleCamera,
         MiscDisableVehicleIdleCamera,
-        DisplayDeathNotifications,
-        DisplayJoinLeaveNotifications,
-        DisplayMinimapAction,
-        DisplayMinimapZoom,
-        DisplayMinimapAlwaysOn,
-        MiscFingerPointing,
-        DisplayShowPlayerBlips,
-        DisplayShowOverheadNames,
-        DisplaySeeNoClipPlayers,
-        MiscHideStaffAlerts,
         AdminSeePrivateMessages,
-        DisplaySpeedometer,
-        DisplaySpeedometerPosition,
-        DisplayShowLocation,
-        DisplayShowCoordinates,
-        DisplayVehicleHealth,
 
         PlayerGodMode,
         PlayerSuperJump,
@@ -467,8 +287,6 @@ public static class UserDefaults
         PlayerStayInVehicle,
         PlayerEveryoneIgnores,
         PlayerNeverWanted,
-        PlayerWalkingStyle,
-        PlayerClothingGlow,
         PlayerIntoxication,
         PlayerIntoxicationDrugged,
         PlayerIntoxicationScreen,
@@ -486,18 +304,7 @@ public static class UserDefaults
         VehicleGodRamp,
         VehicleGodAutoRepair,
         VehicleKeepClean,
-        VehicleEngineAlwaysOn,
-        VehiclePowerMultiplierEnabled,
-        VehiclePowerMultiplier,
-        VehicleTorqueMultiplierEnabled,
-        VehicleTorqueMultiplier,
-        VehicleHeliTurbulence,
-        VehiclePlaneTurbulence,
-        VehicleAnchorBoat,
         VehicleDeleteRemovedDoors,
-        VehicleDefaultRadioEnabled,
-        VehicleDefaultRadioStation,
-        VehicleBlockedRadioStations,
         PersonalVehicleBlip,
 
         VehicleSpawnerSpawnInside,
@@ -507,22 +314,6 @@ public static class UserDefaults
         PropSpawnerFrozen,
         PropSpawnerSnapGround,
         PropSpawnerDistance,
-
-        DisplayWeatherForecast,
-        DisplayWeatherForecastStyle,
-        DisplayTemperatureUnit,
-        DisplayShowTime,
-        DisplayLocationBlips,
-
-        WeaponsUnlimitedAmmo,
-        WeaponsNoReload,
-        WeaponsAutoEquipParachute,
-        WeaponsUnlimitedParachutes,
-        WeaponLoadoutOnRespawn,
-        WeaponLoadoutDefaultName,
-        WeaponsKeepOnPedChange,
-
-        TeleportKeyAction,
 
         DevVehicleDimensions,
         DevPropDimensions,
@@ -534,16 +325,6 @@ public static class UserDefaults
         DevBoxOpacity,
 
         TicksOverlay,
-
-        PointingDebug,
-
-        AutoPilotVehicleProfile,
-        AutoPilotPlaneProfile,
-        AutoPilotBoatProfile,
-        AutoPilotHeliProfile,
-        AutoPilotStopAction,
-        AutoPilotCruiseSpeed,
-        AutoPilotPathSpacing,
 
         FreecamSpeed,
         FreecamLookSensitivity,
@@ -565,7 +346,6 @@ public static class UserDefaults
         FreecamFocusMode,
         FreecamFocusDistance,
         FreecamDofAperture,
-        AutoPilotAutoRecord,
     ];
 
     // Call once, after ClientJson.Verify.

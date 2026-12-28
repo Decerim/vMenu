@@ -117,8 +117,6 @@ public static class VehicleSpawning
         if (API.IsThisModelAHeli(hash) || API.IsThisModelAPlane(hash))
         {
             API.SetHeliBladesSpeed(newVehicle.Handle, 1f);
-
-            VehicleTurbulence.Write(newVehicle.Handle, hash);
         }
 
         API.SetVehicleForwardSpeed(newVehicle.Handle, speed);

@@ -6,8 +6,6 @@ using MenuAPI;
 using vMenu.Enhanced.Logging;
 using vMenu.Enhanced.MenuFramework;
 using vMenu.Enhanced.Localization;
-using vMenu.Enhanced.Menus.Misc;
-using vMenu.Enhanced.Menus.World;
 using vMenu.Enhanced.Permissions;
 using vMenu.Enhanced.Storage;
 using vMenu.Enhanced.Ticks;
@@ -35,16 +33,8 @@ public static class UserPreferences
         StaffOnlyMode.Changed -= ApplyIdleCameras;
         StaffOnlyMode.Changed += ApplyIdleCameras;
 
-        MinimapControls.Apply();
-
         // After the alignment, which decides the side the panel sits on.
         TickOverlay.Restore();
-
-        Speedometer.Restore();
-
-        LocationDisplay.Restore();
-
-        WeatherForecast.Restore();
     }
 
     // The live value, not the stored one.
@@ -58,20 +48,6 @@ public static class UserPreferences
     public static bool IsIdleCameraDisabled => UserDefaults.MiscDisableIdleCamera.Value;
 
     public static bool IsVehicleIdleCameraDisabled => UserDefaults.MiscDisableVehicleIdleCamera.Value;
-
-    public static bool AreDeathNotificationsEnabled => StaffOnlyMode.Active
-        ? UserDefaults.DisplayDeathNotifications.Default
-        : UserDefaults.DisplayDeathNotifications.Value;
-
-    public static void SetDeathNotificationsEnabled(bool enabled) =>
-        UserDefaults.DisplayDeathNotifications.Value = enabled;
-
-    public static bool AreJoinLeaveNotificationsEnabled => StaffOnlyMode.Active
-        ? UserDefaults.DisplayJoinLeaveNotifications.Default
-        : UserDefaults.DisplayJoinLeaveNotifications.Value;
-
-    public static void SetJoinLeaveNotificationsEnabled(bool enabled) =>
-        UserDefaults.DisplayJoinLeaveNotifications.Value = enabled;
 
     // Both natives are plain flags the game remembers, so they are set when the value moves rather than
     // held down by a tick.

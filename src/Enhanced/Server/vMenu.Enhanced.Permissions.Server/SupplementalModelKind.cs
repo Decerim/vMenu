@@ -5,6 +5,4 @@ public enum SupplementalModelKind
     Vehicle,
 
     Ped,
-
-    Weapon,
 }

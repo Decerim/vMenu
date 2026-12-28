@@ -19,7 +19,6 @@ public static partial class ModelWhitelist
     [
         new(SupplementalModelKind.Vehicle, "vehicles", VehicleModels.ForModel),
         new(SupplementalModelKind.Ped, "peds", Peds.ForModel),
-        new(SupplementalModelKind.Weapon, "weapons", Weapons.ForModel),
     ];
 
     private static readonly Dictionary<SupplementalModelKind, HashSet<string>> Whitelists = [];

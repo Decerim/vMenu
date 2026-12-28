@@ -26,24 +26,9 @@ namespace vMenu.Enhanced.Menus;
     Permission = PlayerAppearancePermissions.Menu)]
 public sealed class PlayerAppearanceMenu : MenuDefinition
 {
-    // An array, not a List. A collection expression that fills a List compiles down to
-    // CollectionsMarshal.SetCount, which the client sandbox refuses, and it throws while the type is
-    // being initialised rather than where it is used, so the stack trace points nowhere useful.
-    private static readonly MenuText[] GlowOptions =
-    [
-        MenuText.Key(Loc.PlayerAppearance.GlowOff),
-        MenuText.Key(Loc.PlayerAppearance.GlowSolid),
-        MenuText.Key(Loc.PlayerAppearance.GlowFade),
-        MenuText.Key(Loc.PlayerAppearance.GlowFlash),
-    ];
-
     private DetachedMenu? _collectionMenu;
 
     private PedCollection? _collection;
-
-    // The walking styles have to be here before the rows are built, because this menu owns child menus
-    // and MenuAPI cannot take one of those back out, so it cannot be rebuilt later.
-    public override async Task PrepareAsync() => await WalkingStyleSync.WaitForFirstAsync();
 
     protected override void Build(MenuBuilder menu)
     {
@@ -70,24 +55,6 @@ public sealed class PlayerAppearanceMenu : MenuDefinition
             Gate = MenuGate.Permission(PlayerAppearancePermissions.Customize) & MenuGate.When(HasSeveralCollections),
             Behaviour = GateBehaviour.Lock,
             Build = BuildCollectionList,
-        });
-
-        menu.Entries.Add(new ButtonEntry(Loc.PlayerAppearance.Random)
-        {
-            Gate = PlayerAppearancePermissions.Customize,
-            OnSelected = _ => Randomise(),
-        });
-
-        menu.Entries.Add(WalkingStyleRow());
-
-        menu.Entries.Add(new ListEntry(Loc.PlayerAppearance.Glow, GlowOptions)
-        {
-            Gate = PlayerAppearancePermissions.IlluminatedClothing,
-            ReadSelectedIndex = () => (int)PedIlluminatedClothing.Style,
-
-            // On scroll, unlike the walking style, because nothing has to load and seeing it change as you go is
-            // the whole point of a choice about how something looks.
-            OnIndexChanged = changed => PedIlluminatedClothing.Style = (ClothingGlow)changed.NewIndex,
         });
 
         menu.Entries.Add(new ConfirmButtonEntry(Loc.PlayerAppearance.Reset)
@@ -151,88 +118,10 @@ public sealed class PlayerAppearanceMenu : MenuDefinition
             ];
     }
 
-    // A plain list rather than a dynamic one, there being only a handful of these. Applied on enter
-    // rather than on scroll: each one has to load its animations first, so stepping past five of them
-    // would ask for five loads.
-    private static ListEntry WalkingStyleRow()
-    {
-        // Read once, which is why PrepareAsync waits for the list first.
-        var styles = WalkingStyleSync.Styles;
-
-        // The first choice is always the ped's own walk, so a player can always get back to it even when the
-        // owner offers nothing else.
-        var options = new List<MenuText>(styles.Count + 1) { MenuText.Key(Loc.PlayerAppearance.WalkingStyleNormal) };
-
-        var clipsets = new List<string>(styles.Count + 1) { string.Empty };
-
-        foreach (var style in styles)
-        {
-            options.Add(MenuText.Literal(style.Label));
-            clipsets.Add(style.Clipset);
-        }
-
-        return new ListEntry(Loc.PlayerAppearance.WalkingStyle, options)
-        {
-            Gate = PlayerAppearancePermissions.WalkingStyle,
-            ReadSelectedIndex = () => Math.Max(0, IndexOf(clipsets, PedWalkingStyle.Current)),
-            OnSelectedAsync = selected => ApplyWalkAsync(options, clipsets, selected.SelectedIndex),
-        };
-    }
-
-    private static async Task ApplyWalkAsync(List<MenuText> options, List<string> clipsets, int index)
-    {
-        if (index < 0 || index >= clipsets.Count)
-        {
-            return;
-        }
-
-        var label = options[index];
-
-        if (await PedWalkingStyle.ApplyAsync(clipsets[index]))
-        {
-            Notifications.Success(MenuText.Key(Loc.PlayerAppearance.WalkingStyleApplied, ("style", label)));
-
-            return;
-        }
-
-        // Nothing loaded under that name for this ped, which is a real thing that happens: a walk animated
-        // for a person has nothing to give a coyote.
-        Notifications.Warning(MenuText.Key(Loc.PlayerAppearance.WalkingStyleUnavailable, ("style", label)));
-    }
-
-    // By hand rather than List.IndexOf, which reaches for EqualityComparer<string>.Default and the
-    // client sandbox refuses to load it.
-    private static int IndexOf(List<string> values, string value)
-    {
-        for (var index = 0; index < values.Count; index++)
-        {
-            if (string.Equals(values[index], value, StringComparison.OrdinalIgnoreCase))
-            {
-                return index;
-            }
-        }
-
-        return -1;
-    }
-
     // A collection is the content pack a piece of clothing came from, not a preset outfit. Nearly every
     // ped only has the base game's, because DLC clothing was almost all made for the online character
     // models, and for those peds this page would just repeat Ped Customization.
     private static bool HasSeveralCollections() => PedCollections.All(API.PlayerPedId()).Count > 1;
-
-    // The game holds, per ped, which combinations of pieces belong together, and this is the only way to
-    // reach that. Picking twelve slots at random ourselves would put a police hat on a hiker.
-    private static void Randomise()
-    {
-        var ped = API.PlayerPedId();
-
-        // The second argument asks the game to keep the combination coherent rather than picking each slot
-        // on its own.
-        NativeFixer.SetPedRandomComponentVariation(ped, 0);
-        API.SetPedRandomProps(ped);
-
-        Notifications.Success(MenuText.Key(Loc.PlayerAppearance.RandomDone));
-    }
 
     private static void Reset()
     {

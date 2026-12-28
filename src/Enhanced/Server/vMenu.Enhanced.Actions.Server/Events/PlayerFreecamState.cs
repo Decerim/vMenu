@@ -40,23 +40,6 @@ public static class PlayerFreecamState
         API.OnEvent(DroppedEvent, new Action<int, string?>(OnPlayerDropped), false);
     }
 
-    public static bool IsActive(int serverId) => Active.Contains(serverId);
-
-    public static bool HasAny => Active.Count > 0 || Vehicles.Count > 0;
-
-    public static void Prune(HashSet<int> connected)
-    {
-        if (Active.Count > 0)
-        {
-            Active.RemoveWhere(serverId => !connected.Contains(serverId));
-        }
-
-        foreach (var serverId in Vehicles.Keys.Where(serverId => !connected.Contains(serverId)).ToList())
-        {
-            UnlockVehicle(serverId);
-        }
-    }
-
     // Only a vehicle the player owns, so nobody can have the server unlock somebody else's car.
     private static void OnVehicle([FromSource] Player source, int networkId, int lockStatus)
     {

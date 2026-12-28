@@ -4,14 +4,13 @@ using CitizenFX.Core.Native;
 using vMenu.Enhanced.Logging;
 using vMenu.Enhanced.MenuFramework;
 using vMenu.Enhanced.Menus.Players;
-using vMenu.Enhanced.Menus.Weapons;
 using vMenu.Enhanced.Permissions;
 
 using vMenu.Legacy.Hosting;
 
 namespace vMenu.Enhanced.Menus;
 
-// Peds and weapons the owner listed but the game does not know. Checked again on every permission refresh,
+// Peds the owner listed but the game does not know. Checked again on every permission refresh,
 // so an add-on that loads after vMenu unlocks without a restart.
 public static class CatalogValidity
 {
@@ -20,15 +19,11 @@ public static class CatalogValidity
 
     private static HashSet<string> _invalidPeds = new(StringComparer.OrdinalIgnoreCase);
 
-    private static HashSet<string> _invalidWeapons = new(StringComparer.OrdinalIgnoreCase);
-
     private static bool _running;
 
     private static bool _pending;
 
     public static bool IsValidPed(string model) => !_invalidPeds.Contains(model);
-
-    public static bool IsValidWeapon(string spawnName) => !_invalidWeapons.Contains(spawnName);
 
     public static void Initialize()
     {
@@ -57,14 +52,9 @@ public static class CatalogValidity
                     [.. PedModelSync.Categories.SelectMany(category => category.Peds).Select(ped => ped.Model)],
                     PedSpawning.IsSpawnable);
 
-                var weapons = await CollectInvalidAsync(
-                    [.. WeaponSync.Categories.SelectMany(category => category.Weapons).Select(weapon => weapon.SpawnName)],
-                    spawnName => API.IsWeaponValid(Hashing.Joaat(spawnName)));
-
-                var changed = !peds.SetEquals(_invalidPeds) || !weapons.SetEquals(_invalidWeapons);
+                var changed = !peds.SetEquals(_invalidPeds);
 
                 _invalidPeds = peds;
-                _invalidWeapons = weapons;
 
                 if (changed)
                 {
@@ -75,7 +65,7 @@ public static class CatalogValidity
         }
         catch (Exception exception)
         {
-            Log.Error($"[Catalog] Checking the ped and weapon lists failed: {exception}");
+            Log.Error($"[Catalog] Checking the ped list failed: {exception}");
         }
         finally
         {

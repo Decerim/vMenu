@@ -31,7 +31,6 @@ public static class MenuRegistry
         KeyBindingSettings.MenuToggleKey,
         KeyBindingSettings.NoClipToggleKey,
         KeyBindingSettings.FreecamToggleKey,
-        KeyBindingSettings.TeleportKey,
     ];
 
     private static readonly List<MenuHost> Hosts = [];

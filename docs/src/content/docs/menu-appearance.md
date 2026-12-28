@@ -3,7 +3,7 @@ title: "Menu Appearance"
 description: "Pick one of vMenu's seven menu skins, add skins of your own, and change the banner title's font and position."
 ---
 
-Every menu comes with vMenu's own look: soft dark glass you can see the game through, gently rounded corners, and the pale blue highlight the speedometer and street name display already use. If that does not suit your server, you can hand every menu a different **skin** with one line in your `server.cfg`.
+Every menu comes with vMenu's own look: soft dark glass you can see the game through, gently rounded corners, and the pale blue highlight the rest of vMenu uses. If that does not suit your server, you can hand every menu a different **skin** with one line in your `server.cfg`.
 
 A skin changes the colours, the corners, the shadow, the text font and the picture across the top of every menu. It does not move anything around or change what is in the menus.
 
@@ -37,7 +37,7 @@ The very first time is the exception. A brand new setting only starts listening 
 :::note[The button hints follow the skin too]
 The row of button prompts in the bottom right of the screen, the one that tells players which key does what, changes along with the skin. Pick `gta` and it looks exactly like the one the game draws itself.
 
-Everything else vMenu puts on screen changes with it as well, from notifications and text prompts to the speedometer and the box above the minimap.
+Everything else vMenu puts on screen changes with it as well, including notifications and text prompts.
 :::
 
 ## Notifications through lation_ui

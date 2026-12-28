@@ -13,6 +13,8 @@ namespace vMenu.Enhanced.Actions.Server.Events;
 
 public static class PlayerNoClipState
 {
+    private const string DroppedEvent = "playerDropped";
+
     private static readonly HashSet<int> Active = [];
 
     private static readonly HashSet<int> Granted = [];
@@ -31,14 +33,12 @@ public static class PlayerNoClipState
         _registered = true;
 
         API.OnNetEvent(PlayerStateEvents.ReportNoClip, new Action<Player, bool>(OnReported), false);
+        API.OnEvent(DroppedEvent, new Action<int, string?>(OnPlayerDropped), false);
     }
 
     public static bool IsActive(int serverId) => Active.Contains(serverId);
 
     public static bool IsGranted(int serverId) => Granted.Contains(serverId);
-
-    // Almost always false.
-    public static bool HasAny => Active.Count > 0 || Granted.Count > 0 || Forced.Count > 0;
 
     public static void SetGranted(int serverId, bool granted)
     {
@@ -64,18 +64,14 @@ public static class PlayerNoClipState
         Forced.Remove(serverId);
     }
 
-    public static void Prune(HashSet<int> connected)
+    // Server ids get reused, so nothing may outlive the player it was set for.
+    private static void OnPlayerDropped([FromSource] int source, string? reason = null) => Forget(source);
+
+    private static void Forget(int serverId)
     {
-        if (Active.Count == 0 && Granted.Count == 0 && Forced.Count == 0)
-        {
-            return;
-        }
-
-        Active.RemoveWhere(serverId => !connected.Contains(serverId));
-
-        Granted.RemoveWhere(serverId => !connected.Contains(serverId));
-
-        Forced.RemoveWhere(serverId => !connected.Contains(serverId));
+        Active.Remove(serverId);
+        Granted.Remove(serverId);
+        Forced.Remove(serverId);
     }
 
     // A named method rather than a lambda, so the binder finds FromSourceAttribute on it. Without that

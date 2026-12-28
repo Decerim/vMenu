@@ -21,21 +21,10 @@ public static class AuditedMenuItems
         ["playeroptions.healplayer"] = "healed themselves",
         ["playeroptions.suicide"] = "killed themselves",
 
-        ["weaponoptions.unlimitedammo"] = "unlimited ammo",
-        ["weaponoptions.noreload"] = "no reload",
-        ["weaponoptions.getall"] = "gave themselves every weapon",
-        ["weaponoptions.removeall"] = "removed all of their weapons",
-        ["weaponoptions.setallammo"] = "set the ammo on every weapon",
-        ["weaponoptions.refillall"] = "refilled all of their ammo",
-        ["weaponoptions.byname"] = "spawned a weapon by name",
-
         ["vehicleoptions.god"] = "vehicle god mode",
         ["vehicleoptions.god.invincible"] = "vehicle invincibility",
-        ["vehicleoptions.power.enabled"] = "the engine power multiplier",
-        ["vehicleoptions.torque.enabled"] = "the engine torque multiplier",
         ["vehicleoptions.repair"] = "repaired their vehicle",
         ["vehicleoptions.delete"] = "deleted their vehicle",
-        ["vehicleoptions.visibility"] = "changed their vehicle's visibility",
         ["vehicleoptions.mods.turbo"] = "the turbo",
         ["vehicleoptions.wheels.bulletproof"] = "bulletproof tyres",
 
