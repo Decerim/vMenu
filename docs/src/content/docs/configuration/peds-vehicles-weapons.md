@@ -1,13 +1,13 @@
 ---
 title: "Peds, vehicles and weapons"
-description: "Where the Ped Models, Vehicle Spawner and Weapon Options menus get their lists from, and how to add your own addons."
+description: "Where vMenu gets its ped, vehicle and weapon lists from, and how to add your own addons."
 ---
 
 | Menu | Where the list comes from |
 | --- | --- |
 | Vehicle Spawner | Detected from the game, nothing to configure. |
 | Ped Models | `config/ped-models.json` |
-| Weapon Options | `config/weapons.json`, with attachment names from `config/weapon-components.json` |
+| None, weapons kept through a ped change | `config/weapons.json` and `config/weapon-components.json` |
 
 The game has no way to list its peds or weapons, which is why those two need a file and vehicles do not.
 
@@ -63,7 +63,7 @@ Every ped in the Ped Models menu, grouped into categories.
 
 | Part | Meaning |
 | --- | --- |
-| Category name | Shown in the menu. Each category gets its own permission. |
+| Category name | Only there to keep the file tidy. |
 | Model name (left) | The ped's model name, lowercased for you. |
 | Label (right) | The text shown for it. Empty means the model name is shown. |
 
@@ -75,7 +75,7 @@ Every ped in the Ped Models menu, grouped into categories.
 
 ## weapons.json
 
-Every weapon in Weapon Options, grouped into categories.
+The weapons vMenu knows by name, grouped into categories. There is no weapon menu. The list is used to give players their weapons back after they change ped, and to show the weapon in a player's status.
 
 ```json
 {
@@ -95,11 +95,9 @@ Every weapon in Weapon Options, grouped into categories.
 | Spawn name (left) | The weapon's spawn name, lowercased for you. Letters, digits and underscores only. |
 | Label (right) | A game text label such as `WT_PIST` is shown in the player's own language. Anything else is shown as written. |
 
-- The order in the file is the order in the menu.
 - A weapon can only be in one category. The first one wins.
 - An empty category is skipped.
 - `weapon_unarmed` is skipped, every player already has it.
-- A listed weapon the game does not know is shown locked with a note, and unlocks on its own once the resource streaming it starts.
 
 ## weapon-components.json
 
@@ -118,23 +116,20 @@ Names for weapon attachments, such as magazines, scopes and finishes.
 | Component name (left) | The component's spawn name, uppercased for you. |
 | Label (right) | Same rule as `weapons.json`: a game text label is translated, anything else is shown as written. |
 
-You never say which weapon takes which component. The game is asked when a weapon's menu opens, and only the components that weapon accepts are offered. A component that is not in this file is never offered.
-
-Components have no permissions of their own. `vMenu.Enhanced.Menus.WeaponOptions.Modify` covers attaching, removing and tints.
+You never say which weapon takes which component, vMenu asks the game. A component that is not in this file is lost when a player changes ped.
 
 ## Permissions
 
-Every category in `ped-models.json` and `weapons.json` gets a permission, generated when the server starts. It is the category name in lowercase, with anything that is not a letter, a digit or an underscore turned into an underscore.
+Every category in `ped-models.json` gets a permission, generated when the server starts. It is the category name in lowercase, with anything that is not a letter, a digit or an underscore turned into an underscore.
 
 | Category | Permission |
 | --- | --- |
 | `Police & Sheriff` in `ped-models.json` | `vMenu.Enhanced.Menus.PedModels.Categories.police_sheriff` |
-| `Handguns` in `weapons.json` | `vMenu.Enhanced.Menus.WeaponOptions.Categories.handguns` |
 
 - Every generated permission is listed in `config/permissions.cfg.example`, marked with the file it came from.
-- `vMenu.Enhanced.Menus.PedModels.Categories.All` and `vMenu.Enhanced.Menus.WeaponOptions.Categories.All` cover your own categories too.
+- `vMenu.Enhanced.Menus.PedModels.Categories.All` covers your own categories too.
 - A category whose permission matches one vMenu already has is skipped. Pick another name.
-- To hand out one ped, vehicle or weapon on its own, use [model-whitelists.json](/vmenu/enhanced/configuration/model-whitelists-json/).
+- To hand out one ped or vehicle on its own, use [model-whitelists.json](/vmenu/enhanced/configuration/model-whitelists-json/).
 
 ## Spawn by name
 
@@ -142,9 +137,8 @@ Every category in `ped-models.json` and `weapons.json` gets a permission, genera
 | --- | --- |
 | `vMenu.Enhanced.Menus.VehicleSpawner.SpawnByName` | Any vehicle the game knows. Their class permission still applies. |
 | `vMenu.Enhanced.Menus.PedModels.SpawnByName` | Any ped the game knows, including peds not in `ped-models.json`. |
-| `vMenu.Enhanced.Menus.WeaponOptions.SpawnByName` | Any weapon the game knows, including weapons not in `weapons.json`. |
 
-A ped or weapon that is in the file still needs its category permission when spawned by name.
+A ped that is in the file still needs its category permission when spawned by name.
 
 ## Coming from vMenu Legacy
 

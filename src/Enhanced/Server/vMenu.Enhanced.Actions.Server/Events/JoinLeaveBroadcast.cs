@@ -5,15 +5,12 @@ using CitizenFX.FiveM.Server;
 using CitizenFX.FiveM.Shared.Serialization;
 
 using vMenu.Enhanced.Configuration.Server;
-using vMenu.Enhanced.Data.JoinLeave;
 using vMenu.Enhanced.Data.Ticks;
 using vMenu.Enhanced.Logging;
-using vMenu.Enhanced.Permissions.Server;
 using vMenu.Enhanced.Players.Server;
 using vMenu.Enhanced.Ticks.Server;
 using vMenu.Enhanced.Webhooks.Server;
 
-using DisplaySettingsPermissions = vMenu.Enhanced.Data.Permissions.Menus.DisplaySettings;
 using JoinLeaveSettings = vMenu.Enhanced.Data.Configuration.Settings.JoinLeave;
 
 namespace vMenu.Enhanced.Actions.Server.Events;
@@ -71,13 +68,13 @@ public static class JoinLeaveBroadcast
             connected.Add(player.ServerId);
         }
 
-        ReportDepartures(players, connected);
+        ReportDepartures(connected);
 
         Scan(players);
     }
 
     // Anybody the server was holding a server id for who is no longer connected at all.
-    private static void ReportDepartures(List<ConnectedPlayer> players, HashSet<int> connected)
+    private static void ReportDepartures(HashSet<int> connected)
     {
         List<int>? gone = null;
 
@@ -90,7 +87,7 @@ public static class JoinLeaveBroadcast
 
             (gone ??= []).Add(serverId);
 
-            Depart(players, serverId, known);
+            Depart(serverId, known);
         }
 
         if (gone is not null)
@@ -132,13 +129,8 @@ public static class JoinLeaveBroadcast
         }
     }
 
-    private static void Depart(List<ConnectedPlayer> players, int serverId, KnownPlayer known)
+    private static void Depart(int serverId, KnownPlayer known)
     {
-        if (known.Arrived)
-        {
-            EmitLeft(players, serverId, known.Name);
-        }
-
         var kick = PlayerDrops.TakeKick(serverId);
         var report = Drops.GetValueOrDefault(serverId);
 
@@ -167,20 +159,20 @@ public static class JoinLeaveBroadcast
 
         for (var step = 0; step < limit; step++)
         {
-            Examine(players, players[(_cursor + step) % players.Count], report: !seeding);
+            Examine(players[(_cursor + step) % players.Count], report: !seeding);
         }
 
         _cursor = (_cursor + limit) % players.Count;
         _seeded = true;
     }
 
-    private static void Examine(List<ConnectedPlayer> players, ConnectedPlayer player, bool report)
+    private static void Examine(ConnectedPlayer player, bool report)
     {
         var known = Known.GetValueOrDefault(player.ServerId);
 
         var handle = player.ServerId.ToString(CultureInfo.InvariantCulture);
 
-        if (known is not null && !StillTheSamePerson(players, handle, player, ref known, report))
+        if (known is not null && !StillTheSamePerson(handle, player, ref known, report))
         {
             known = null;
         }
@@ -209,11 +201,6 @@ public static class JoinLeaveBroadcast
                 return;
             }
 
-            if (arrived)
-            {
-                EmitJoined(players, player);
-            }
-
             Record(arrival.Actor, arrived ? "joined the server" : "is connecting");
 
             return;
@@ -233,14 +220,11 @@ public static class JoinLeaveBroadcast
             return;
         }
 
-        EmitJoined(players, player);
-
         Record(known.Actor, "joined the server");
     }
 
     // Whether this server id still belongs to the person it was recorded for.
     private static bool StillTheSamePerson(
-        List<ConnectedPlayer> players,
         string handle,
         ConnectedPlayer player,
         ref KnownPlayer known,
@@ -270,7 +254,7 @@ public static class JoinLeaveBroadcast
 
         if (report)
         {
-            Depart(players, player.ServerId, known);
+            Depart(player.ServerId, known);
         }
 
         Known.Remove(player.ServerId);
@@ -405,39 +389,6 @@ public static class JoinLeaveBroadcast
         }
 
         return " " + string.Join(", ", parts);
-    }
-
-    private static void EmitJoined(List<ConnectedPlayer> players, ConnectedPlayer joiner)
-    {
-        foreach (var player in players)
-        {
-            if (player.ServerId == joiner.ServerId)
-            {
-                continue;
-            }
-
-            API.EmitClient(player.ServerId, JoinLeaveEvents.Joined, joiner.Name);
-        }
-    }
-
-    private static void EmitLeft(List<ConnectedPlayer> players, int serverId, string name)
-    {
-        var reason = Drops.TryGetValue(serverId, out var report) ? report.Reason : string.Empty;
-
-        foreach (var player in players)
-        {
-            if (player.ServerId == serverId)
-            {
-                continue;
-            }
-
-            var allowed = reason.Length > 0
-                && ServerPermissions.IsPlayerAllowed(
-                    player.ServerId.ToString(CultureInfo.InvariantCulture),
-                    DisplaySettingsPermissions.SeeLeaveReasons);
-
-            API.EmitClient(player.ServerId, JoinLeaveEvents.Left, name, allowed ? reason : string.Empty);
-        }
     }
 
     private static void OnPlayerDropped(

@@ -23,11 +23,4 @@ public static class KeyBindings
         Description = "The default key that turns the freecam on and off. " + KeyNote,
         Default = "F3",
     };
-
-    public static readonly StringSetting TeleportKey = new("vMenu.Enhanced.KeyBindings.TeleportKey")
-    {
-        Description =
-            "The default key that runs the 'teleport action' (see teleportation menu in-game) " + KeyNote,
-        Default = "F10",
-    };
 }

@@ -1,8 +1,5 @@
 using vMenu.Enhanced.MenuFramework;
 using vMenu.Enhanced.Localization;
-using vMenu.Enhanced.Menus.Misc;
-
-using StaffAlertSettings = vMenu.Enhanced.Data.Configuration.Settings.StaffAlerts;
 
 namespace vMenu.Enhanced.Menus;
 
@@ -32,19 +29,6 @@ public sealed class MiscSettingsMenu : MenuDefinition
         {
             ReadState = () => UserPreferences.IsVehicleIdleCameraDisabled,
             OnChanged = changed => UserPreferences.SetVehicleIdleCameraDisabled(changed.Checked),
-        });
-
-        menu.Entries.Add(new CheckboxEntry(Loc.MiscSettings.FingerPointing)
-        {
-            ReadState = () => FingerPointing.Enabled,
-            OnChanged = changed => FingerPointing.SetEnabled(changed.Checked),
-        });
-
-        menu.Entries.Add(new ButtonEntry(Loc.MiscSettings.AlertStaff)
-        {
-            Gate = MenuGate.Setting(StaffAlertSettings.Enabled),
-            Behaviour = GateBehaviour.Hide,
-            OnSelectedAsync = _ => StaffAlerts.RaiseAsync(),
         });
 
         menu.Entries.Add(SubmenuEntry.For(new DataTransferMenu()));

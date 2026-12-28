@@ -29,7 +29,7 @@ public static class WeaponComponentCatalog
 
         if (string.IsNullOrWhiteSpace(contents))
         {
-            Log.Warning($"[Permissions] No {ConfigFile} found. No weapon offers any components.");
+            Log.Warning($"[Permissions] No {ConfigFile} found. No component is kept through a ped change.");
             return;
         }
 
@@ -41,13 +41,13 @@ public static class WeaponComponentCatalog
         }
         catch (JsonException exception)
         {
-            Log.Error($"[Permissions] {ConfigFile} could not be parsed, so no weapon offers any components: {exception.Message}");
+            Log.Error($"[Permissions] {ConfigFile} could not be parsed, so no component is kept through a ped change: {exception.Message}");
             return;
         }
 
         if (document is not JObject root)
         {
-            Log.Error($"[Permissions] {ConfigFile} has to hold a single object of component names, so no weapon offers any components.");
+            Log.Error($"[Permissions] {ConfigFile} has to hold a single object of component names, so no component is kept through a ped change.");
             return;
         }
 

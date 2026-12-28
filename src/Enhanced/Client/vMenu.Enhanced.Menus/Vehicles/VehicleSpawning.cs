@@ -115,8 +115,6 @@ public static class VehicleSpawning
         if (Native.IsThisModelAHeli(hash) || Native.IsThisModelAPlane(hash))
         {
             newVehicle.HeliBladesSpeed = 1f;
-
-            VehicleTurbulence.Write(newVehicle.Handle, hash);
         }
 
         Native.SetVehicleForwardSpeed(newVehicle.Handle, speed);

@@ -20,17 +20,14 @@ You make these yourself by copying `permissions.cfg.example` and `configuration.
 | --- | --- |
 | [aircraft-weapons.json](/vmenu/enhanced/configuration/aircraft-weapons-json/) | Where bombs, flares, chaff and smoke leave addon aircraft. |
 | [announcements.json](/vmenu/enhanced/configuration/announcements-json/) | Messages that are sent to everybody automatically. |
-| [blips.json](/vmenu/enhanced/configuration/blips-json/) | Markers on the map. |
 | [clothing-presets.json](/vmenu/enhanced/configuration/clothing-presets-json/) | Outfits everybody can wear. |
 | [extras.json](/vmenu/enhanced/configuration/extras-json/) | Names for vehicle extras. |
-| [model-whitelists.json](/vmenu/enhanced/configuration/model-whitelists-json/) | Single vehicles, peds or weapons that need their own permission. |
+| [model-whitelists.json](/vmenu/enhanced/configuration/model-whitelists-json/) | Single vehicles or peds that need their own permission. |
 | [ped-models.json](/vmenu/enhanced/configuration/peds-vehicles-weapons/#ped-modelsjson) | The peds players can turn into. |
 | [tattoos.json](/vmenu/enhanced/configuration/tattoos-json/) | The tattoos in the character creator. |
-| [teleport-categories.json](/vmenu/enhanced/configuration/teleport-categories-json/) | Saved teleport locations. |
 | [vehicle-categories.json](/vmenu/enhanced/configuration/vehicle-categories-json/) | Your own categories in the Vehicle Spawner. |
-| [walking-styles.json](/vmenu/enhanced/configuration/walking-styles-json/) | The walking styles players can pick. |
-| [weapon-components.json](/vmenu/enhanced/configuration/peds-vehicles-weapons/#weapon-componentsjson) | Names for weapon attachments. |
-| [weapons.json](/vmenu/enhanced/configuration/peds-vehicles-weapons/#weaponsjson) | The weapons players can get. |
+| [weapon-components.json](/vmenu/enhanced/configuration/peds-vehicles-weapons/#weapon-componentsjson) | Weapon attachments kept when a player changes ped. |
+| [weapons.json](/vmenu/enhanced/configuration/peds-vehicles-weapons/#weaponsjson) | The weapons vMenu knows by name and keeps when a player changes ped. |
 | [weather-cycle.json](/vmenu/enhanced/configuration/weather-cycle-json/) | Your own weather schedule. |
 
 There is no file for vehicles. vMenu finds them in the game by itself, see [Peds, vehicles and weapons](/vmenu/enhanced/configuration/peds-vehicles-weapons/).
@@ -51,9 +48,7 @@ Two exceptions:
 Staff can change these files from inside the menu, without restarting anything:
 
 - `announcements.json`
-- `blips.json`
 - `clothing-presets.json`
-- `teleport-categories.json`
 
 When the menu saves one of them, any `//` comments you wrote in that file are removed. For the menu to save at all, your `server.cfg` needs this line:
 

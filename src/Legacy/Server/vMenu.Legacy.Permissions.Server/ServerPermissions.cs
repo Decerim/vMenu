@@ -156,15 +156,14 @@ public static class ServerPermissions
         var categorisedVehicles = VehicleCategories.GetCategorisedModels();
         var vehicleCategories = VehicleCategories.GetCategoryNames();
         var whitelistedPeds = ModelWhitelist.GetModels(SupplementalModelKind.Ped);
-        var whitelistedWeapons = ModelWhitelist.GetModels(SupplementalModelKind.Weapon);
 
         if (latentBytesPerSecond > 0)
         {
-            Script.TriggerLatentClientEvent(handle, latentBytesPerSecond, PermissionEvents.Set, granted, whitelistedVehicles, categorisedVehicles, vehicleCategories, whitelistedPeds, whitelistedWeapons);
+            Script.TriggerLatentClientEvent(handle, latentBytesPerSecond, PermissionEvents.Set, granted, whitelistedVehicles, categorisedVehicles, vehicleCategories, whitelistedPeds);
         }
         else
         {
-            Script.TriggerClientEvent(handle, PermissionEvents.Set, granted, whitelistedVehicles, categorisedVehicles, vehicleCategories, whitelistedPeds, whitelistedWeapons);
+            Script.TriggerClientEvent(handle, PermissionEvents.Set, granted, whitelistedVehicles, categorisedVehicles, vehicleCategories, whitelistedPeds);
         }
 
         SyncedAt[handle] = NativeFixer.GetGameTimer();

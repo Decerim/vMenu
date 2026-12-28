@@ -110,9 +110,6 @@ public static class DataTransfer
     {
         UserPreferences.Restore();
 
-        // The one preference in vMenu that is copied into a field rather than read where it is used.
-        FingerPointing.SetDebug(UserDefaults.PointingDebug.Value);
-
         DeveloperFeaturesState.Reevaluate();
 
         // Last, because this is what re-labels the menus, and everything above changes what they say.

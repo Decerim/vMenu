@@ -51,7 +51,6 @@ internal static class ScreenPranks
 
     private const int FlashMs = 1500;
 
-
     private const int FireworkCount = 8;
 
     private const float FireworkRadius = 6f;
@@ -198,8 +197,6 @@ internal static class ScreenPranks
         Native.RemoveClipSet(Intoxication.DrunkWalk);
 
         RestoreTimecycle();
-
-        await PedWalkingStyle.ReapplyAsync();
 
         if (drugged)
         {

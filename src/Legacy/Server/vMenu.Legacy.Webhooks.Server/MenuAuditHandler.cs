@@ -140,7 +140,6 @@ public static class MenuAuditHandler
 
     private static string DetailKey(string action) => action switch
     {
-        AuditActions.LoadoutEquipped => "weapons",
         AuditActions.VehicleModsChanged => "mods",
         _ => "detail",
     };
@@ -150,19 +149,6 @@ public static class MenuAuditHandler
         AuditActions.VehicleSpawned => value.Length == 0
             ? "spawned a vehicle."
             : "spawned the vehicle '" + value + "'.",
-        AuditActions.TeleportWaypoint => "teleported to their waypoint.",
-        AuditActions.TeleportCoords => value.Length == 0
-            ? "teleported to coordinates they typed in."
-            : "teleported to " + value + ".",
-        AuditActions.TeleportLocation => value.Length == 0
-            ? "teleported to a saved location."
-            : "teleported to '" + value + "'.",
-        AuditActions.LoadoutEquipped => value.Length == 0
-            ? "equipped a weapon loadout."
-            : "equipped the weapon loadout '" + value + "'.",
-        AuditActions.GameLoadoutEquipped => value.Length == 0
-            ? "equipped a game loadout."
-            : "equipped the game loadout '" + value + "'.",
         AuditActions.VehicleModsChanged => value.Length == 0
             ? "changed the mods on their vehicle."
             : "changed the mods on their " + value + ".",

@@ -15,7 +15,7 @@ Vehicles cannot be spawned while the freecam is on.
 
 While the freecam is on, your character is invisible and travels with the camera, because OneSync only shows players the world around their own character. Other players do not see you. When you stop, your character is put back where you left it, back in its vehicle seat if it was in one. The doors of that vehicle are locked until you are back.
 
-Coming back from more than 300 m away fades the screen out and in while the area loads. Player blips and overhead names hide somebody in the freecam the same way they hide somebody in noclip.
+Coming back from more than 300 m away fades the screen out and in while the area loads.
 
 The freecam and noclip cannot be on at the same time. Starting one stops the other.
 

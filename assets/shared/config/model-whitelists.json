@@ -18,23 +18,15 @@
     //
     //     "vehicles": ["adder"]        ->  vMenu.Enhanced.SupplementalPermissions.VehicleModels.adder
     //     "peds": ["a_c_chop"]         ->  vMenu.Enhanced.SupplementalPermissions.Peds.a_c_chop
-    //     "weapons": ["weapon_rpg"]    ->  vMenu.Enhanced.SupplementalPermissions.Weapons.weapon_rpg
     //
     // Granting vMenu.Enhanced.SupplementalPermissions.VehicleModels.All gives someone every
-    // whitelisted vehicle at once, and the same goes for ...SupplementalPermissions.Peds.All and
-    // ...SupplementalPermissions.Weapons.All. All three are also covered by the menu's own All
-    // permission, so somebody who already has vMenu.Enhanced.Menus.VehicleSpawner.All,
-    // vMenu.Enhanced.Menus.PedModels.All or vMenu.Enhanced.Menus.WeaponOptions.All keeps
-    // everything.
-    //
-    // A weapon goes here under the same spawn name it has in config/weapons.json, so
-    // "weapon_rpg", not "rpg".
+    // whitelisted vehicle at once, and the same goes for ...SupplementalPermissions.Peds.All. Both are
+    // also covered by the menu's own All permission, so somebody who already has
+    // vMenu.Enhanced.Menus.VehicleSpawner.All or vMenu.Enhanced.Menus.PedModels.All keeps everything.
     //
     // These are read once when the server starts, so restart the resource after changing this file.
 
     "vehicles": [],
 
-    "peds": [],
-
-    "weapons": []
+    "peds": []
 }

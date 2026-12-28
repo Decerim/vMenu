@@ -109,13 +109,5 @@ public sealed class DeveloperFeaturesMenu : MenuDefinition
             ReadState = () => TickOverlay.Visible,
             OnChanged = changed => TickOverlay.Set(changed.Checked),
         });
-
-        // Here for convenience too, and read live for the same reason: its own command can flip it while
-        // this menu is open.
-        menu.Entries.Add(new CheckboxEntry(Loc.DeveloperFeatures.PointingProbe)
-        {
-            ReadState = () => FingerPointing.DebugVisible,
-            OnChanged = changed => FingerPointing.SetDebug(changed.Checked),
-        });
     }
 }

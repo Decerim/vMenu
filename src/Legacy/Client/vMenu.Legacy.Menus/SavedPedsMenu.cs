@@ -417,7 +417,6 @@ public sealed class SavedPedsMenu : MenuDefinition
                     Description = answers[1].Trim(),
                     Category = answers[2].Trim(),
                     Appearance = appearance,
-                    MovementClipset = PedWalkingStyle.Current,
                 },
                 replacing: false),
             name);
@@ -445,7 +444,6 @@ public sealed class SavedPedsMenu : MenuDefinition
         }
 
         entry.Ped.Appearance = PedAppearanceReader.Read(API.PlayerPedId());
-        entry.Ped.MovementClipset = PedWalkingStyle.Current;
 
         var outcome = SavedPedStore.Save(entry.Ped, replacing: true);
 
@@ -496,10 +494,6 @@ public sealed class SavedPedsMenu : MenuDefinition
 
         var name = MenuText.Literal(entry.Ped.Name);
         var differences = await PedAppearanceWriter.ApplyAsync(API.PlayerPedId(), appearance);
-
-        // After the clothes, and after the model swap put the remembered walk back, so the one this ped was
-        // saved with is the one that ends up on it.
-        await PedWalkingStyle.ApplyAsync(entry.Ped.MovementClipset);
 
         if (differences.Count == 0)
         {

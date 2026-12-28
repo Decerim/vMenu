@@ -105,7 +105,7 @@ The stylesheet styles the button hints in the bottom right of the screen as well
 
 ### vMenu's own screens
 
-Everything else vMenu draws follows the theme too: notifications, staff alerts and announcements, the bar under a menu that asks you to hold back, text prompts, the copy and paste window for sharing saves, the speedometer, the coordinates, the weather forecast and the box above the minimap. These are styled with variables in a `:root` block, next to the `#menuapi` one:
+Everything else vMenu draws follows the theme too: notifications, announcements, the bar under a menu that asks you to hold back, text prompts, the copy and paste window for sharing saves, and the coordinates. These are styled with variables in a `:root` block, next to the `#menuapi` one:
 
 ```css
 :root {
@@ -131,9 +131,8 @@ A variable you leave out keeps vMenu's own look, so a theme can set as few or as
 | `--vmenu-scrollbar`, `--vmenu-scrollbar-hover` | Scroll bars. |
 | `--vmenu-dialog-radius`, `--vmenu-dialog-shadow`, `--vmenu-dialog-scrim` | The windows you type in, and the dark layer over the game behind them. |
 | `--vmenu-field-bg`, `--vmenu-field-edge`, `--vmenu-button-bg`, `--vmenu-button-hover` | Text boxes and buttons. |
-| `--vmenu-hud-bg`, `--vmenu-hud-edge`, `--vmenu-hud-radius`, `--vmenu-hud-shadow` | The see through boxes that stay on screen while you play: the speedometer, the coordinates and the box above the minimap. |
+| `--vmenu-hud-bg`, `--vmenu-hud-edge`, `--vmenu-hud-radius`, `--vmenu-hud-shadow` | The see through boxes that stay on screen while you play, such as the coordinates. |
 | `--vmenu-hud-text`, `--vmenu-hud-text-shadow`, `--vmenu-hud-muted`, `--vmenu-hud-accent` | The text in those boxes. |
-| `--vmenu-hud-track`, `--vmenu-hud-chip` | The empty part of the speedometer bars, and the compass letter. |
 | `--vmenu-good`, `--vmenu-fair`, `--vmenu-poor`, `--vmenu-bad` | The vehicle health bars, from healthy to almost broken. |
 | `--vmenu-idle` | A loop in the tick overlay that is not running. |
 | `--vmenu-code-r` up to `--vmenu-code-w` | The colours a notification gets from codes like `~r~` and `~b~`. One per letter: `r`, `g`, `b`, `y`, `o`, `p`, `c`, `m`, `u` and `w`. |
@@ -148,10 +147,7 @@ To restyle one screen and leave the rest alone, set its own variables instead. T
 | Text prompts | `--vmenu-input-bg`, `-edge`, `-radius`, `-shadow`, `-scrim` |
 | Sharing saves | `--vmenu-transfer-bg`, `-edge`, `-radius`, `-shadow`, `-scrim` |
 | Tick overlay | `--vmenu-ticks-bg`, `-edge`, `-radius`, `-shadow` |
-| Box above the minimap | `--vmenu-location-bg`, `-edge`, `-radius`, `-accent` |
 | Coordinates | `--vmenu-coordinates-bg`, `-edge`, `-radius`, `-accent` |
-| Speedometer | `--vmenu-speedometer-bg`, `-edge`, `-radius`, `-accent`, `-value`, `-rail-end` |
-| Weather forecast | `--vmenu-forecast-bg`, `-soft`, `-edge`, `-radius`, `-shadow`, `-accent`, `-muted`, and the moon with `--vmenu-moon-lit`, `--vmenu-moon-dark` and `--vmenu-moon-edge` |
 
 The bottom of the Red Dead theme in the [Custom Themes plugin](https://github.com/TomGrobbe/vMenu.CustomThemesPlugin) sets the whole palette, which makes it a good starting point.
 

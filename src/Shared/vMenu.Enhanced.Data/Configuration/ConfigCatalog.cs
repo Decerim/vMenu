@@ -5,7 +5,6 @@ using IntegrationSettings = vMenu.Enhanced.Data.Configuration.Settings.Integrati
 using JoinLeaveSettings = vMenu.Enhanced.Data.Configuration.Settings.JoinLeave;
 using LoggingSettings = vMenu.Enhanced.Data.Configuration.Settings.Logging;
 using OnlinePlayerSettings = vMenu.Enhanced.Data.Configuration.Settings.OnlinePlayers;
-using StaffAlertSettings = vMenu.Enhanced.Data.Configuration.Settings.StaffAlerts;
 using UpdateSettings = vMenu.Enhanced.Data.Configuration.Settings.Updates;
 
 namespace vMenu.Enhanced.Data.Configuration;
@@ -31,7 +30,6 @@ public static class ConfigCatalog
             KeyBindings.MenuToggleKey,
             KeyBindings.NoClipToggleKey,
             KeyBindings.FreecamToggleKey,
-            KeyBindings.TeleportKey,
         ]),
         new("Menu Appearance",
         [
@@ -47,13 +45,6 @@ public static class ConfigCatalog
             AdminSettings.ClosestPlayerRange,
             AdminSettings.ScheduledAnnouncements,
             AdminSettings.AnnouncementSeconds,
-        ]),
-        new("Staff Alerts",
-        [
-            StaffAlertSettings.Enabled,
-            StaffAlertSettings.CooldownSeconds,
-            StaffAlertSettings.ExpireSeconds,
-            StaffAlertSettings.DisplaySeconds,
         ]),
         new("Online Players",
         [

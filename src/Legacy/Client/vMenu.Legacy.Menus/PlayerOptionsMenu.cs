@@ -210,20 +210,6 @@ public sealed class PlayerOptionsMenu : MenuDefinition
             MenuSubtitle = MenuText.Key(Loc.PlayerOptions.MpStatsSubtitle),
             Definition = new MpStatsMenu(),
         });
-
-        menu.Entries.Add(new SeparatorEntry(Loc.PlayerOptions.GroupScenarios));
-
-        menu.Entries.Add(new ListEntry(Loc.PlayerOptions.Scenarios, ScenarioNames())
-        {
-            Gate = PlayerOptionsPermissions.Scenarios,
-            OnSelected = selected => PlayerScenarios.Play(selected.SelectedIndex),
-        });
-
-        menu.Entries.Add(new ButtonEntry(Loc.PlayerOptions.StopScenario)
-        {
-            Gate = PlayerOptionsPermissions.Scenarios,
-            OnSelected = _ => PlayerScenarios.ForceStop(),
-        });
     }
 
     private static MenuText[] WantedLevels()
@@ -261,18 +247,6 @@ public sealed class PlayerOptionsMenu : MenuDefinition
         for (var i = 0; i < options.Length; i++)
         {
             options[i] = MenuText.Literal(PedDamagePacks.Names[i]);
-        }
-
-        return options;
-    }
-
-    private static MenuText[] ScenarioNames()
-    {
-        var options = new MenuText[PedScenarios.All.Length];
-
-        for (var i = 0; i < options.Length; i++)
-        {
-            options[i] = MenuText.Literal(PedScenarios.All[i].Label);
         }
 
         return options;

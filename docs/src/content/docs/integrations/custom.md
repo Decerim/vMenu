@@ -65,9 +65,9 @@ vMenu sends you:
 
 - `world`, whenever the weather or time state changes, and at least once every 15 seconds.
 - `players`, live player positions for the map, only after you ask for them.
-- `blips`, the configured blips, sent once.
+- `blips`, sent once and always empty, because map blips were removed.
 - `buckets`, the named routing bucket worlds from the optional Routing Buckets plugin. Sent once when the stream starts and again when the list changes. Empty without that plugin.
-- `teleports`, the saved teleport locations from `config/teleport-categories.json`. Sent once when the stream starts and again whenever someone adds or removes a location in game.
+- `teleports`, sent once and always empty, because saved teleports were removed.
 - `heatmap`, once a minute, counts of where players were during that minute. Sent whether or not the stream is on. Up to the last 10 minutes are held back while the socket is down and sent once it is back, so the same minute can arrive twice.
 - `command-ack`, the result of a command you sent.
 

@@ -95,10 +95,6 @@ public static class PedSpawning
 
         PedKeepProps.Apply(API.PlayerPedId());
 
-        // A new ped walks the way its model walks, so the choice the player made has to be put back on by
-        // hand. A saved ped applied on top of this brings its own and wins, which is right.
-        await PedWalkingStyle.ReapplyAsync();
-
         API.SetModelAsNoLongerNeeded(hash);
 
         return true;

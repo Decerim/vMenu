@@ -1,6 +1,6 @@
 ---
 title: "model-whitelists.json"
-description: "Give single vehicles, peds or weapons a permission of their own."
+description: "Give single vehicles or peds a permission of their own."
 ---
 
 Normally a model is covered by the permission of the category it sits in. A model listed here is taken out of its category's permission and gets one of its own. It stays in the same place in the menu, and is shown locked to everybody without that permission.
@@ -10,8 +10,7 @@ Normally a model is covered by the permission of the category it sits in. A mode
 ```json
 {
   "vehicles": ["adder"],
-  "peds": ["a_c_chop"],
-  "weapons": ["weapon_rpg"]
+  "peds": ["a_c_chop"]
 }
 ```
 
@@ -19,7 +18,6 @@ Normally a model is covered by the permission of the category it sits in. A mode
 | --- | --- | --- |
 | `vehicles` | Vehicle model names | `vMenu.Enhanced.SupplementalPermissions.VehicleModels.adder` |
 | `peds` | Ped model names, as in `ped-models.json` | `vMenu.Enhanced.SupplementalPermissions.Peds.a_c_chop` |
-| `weapons` | Weapon spawn names, as in `weapons.json`, so `weapon_rpg` and not `rpg` | `vMenu.Enhanced.SupplementalPermissions.Weapons.weapon_rpg` |
 
 - Names are lowercased for you. Letters, digits and underscores only.
 - Every list is optional.
@@ -31,9 +29,8 @@ Normally a model is covered by the permission of the category it sits in. A mode
 | --- | --- |
 | `vMenu.Enhanced.SupplementalPermissions.VehicleModels.All` | Every whitelisted vehicle |
 | `vMenu.Enhanced.SupplementalPermissions.Peds.All` | Every whitelisted ped |
-| `vMenu.Enhanced.SupplementalPermissions.Weapons.All` | Every whitelisted weapon |
 
-Somebody with `vMenu.Enhanced.Menus.VehicleSpawner.All`, `vMenu.Enhanced.Menus.PedModels.All` or `vMenu.Enhanced.Menus.WeaponOptions.All` already has every whitelisted model of that kind.
+Somebody with `vMenu.Enhanced.Menus.VehicleSpawner.All` or `vMenu.Enhanced.Menus.PedModels.All` already has every whitelisted model of that kind.
 
 ## Errors
 

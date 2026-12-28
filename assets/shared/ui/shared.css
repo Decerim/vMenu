@@ -186,25 +186,6 @@ html {
     transition: bottom 0.3s ease;
 }
 
-#hud-info {
-    display: none;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.45rem 0.7rem 0.5rem;
-    border-radius: var(--vmenu-location-radius);
-    border: 1px solid var(--vmenu-location-edge);
-    background: var(--vmenu-location-bg);
-    box-shadow: var(--vmenu-hud-shadow);
-    pointer-events: none;
-    color: var(--vmenu-hud-text);
-    font-variant-numeric: tabular-nums;
-    text-shadow: var(--vmenu-hud-text-shadow);
-}
-
-#hud-info.shown {
-    display: flex;
-}
-
 #hud-top {
     position: fixed;
     top: 3%;
