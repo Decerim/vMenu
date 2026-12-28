@@ -83,7 +83,7 @@ public static class PlateFormats
         new("Florida County", " AAA111 "),
         new("FWC", "AAA  111"),
         new("Florida Sheriff", "   11111"),
-        new("Florida Sunshine State", "AAA A11"),
+        new("Florida Sunshine State", "AAA  A11"),
         new("Florida City", " AAA111 "),
         new("FHP", "   1111 "),
         new("DOJ", "11111111"),
