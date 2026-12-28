@@ -1,3 +1,4 @@
+using vMenu.Enhanced.Data.VehicleData;
 using vMenu.Enhanced.Localization;
 
 namespace vMenu.Enhanced.Menus.Vehicles.Appearance;
@@ -43,17 +44,11 @@ public static class VehicleOptionTables
         new(6, MenuText.Key(Loc.VehicleOptions.TintGreen)),
     ];
 
-    // The position in the list is the value SetVehicleNumberPlateTextIndex wants. North Yankton is the
-    // odd one out: the game files its name under PROL rather than under the CMOD_PLA key its neighbours use.
+    // The position in the list is the value SetVehicleNumberPlateTextIndex wants. The first seven are
+    // the server's own designs, so their names come from PlateFormats rather than from the game.
     public static IReadOnlyList<MenuText> PlateStyles { get; } =
     [
-        GameLabels.GameOrLiteral("CMOD_PLA_0", "Blue on White 1"),
-        GameLabels.GameOrLiteral("CMOD_PLA_1", "Blue on White 2"),
-        GameLabels.GameOrLiteral("CMOD_PLA_2", "Blue on White 3"),
-        GameLabels.GameOrLiteral("CMOD_PLA_3", "Yellow on Blue"),
-        GameLabels.GameOrLiteral("CMOD_PLA_4", "Yellow on Black"),
-        GameLabels.GameOrLiteral("PROL", "North Yankton"),
-        GameLabels.GameOrLiteral("CMOD_PLA_6", "eCola"),
+        .. PlateFormats.All.Select(format => MenuText.Literal(format.Name)),
         GameLabels.GameOrLiteral("CMOD_PLA_7", "Las Venturas"),
         GameLabels.GameOrLiteral("CMOD_PLA_8", "Liberty City"),
         GameLabels.GameOrLiteral("CMOD_PLA_9", "LS Car Meet"),
