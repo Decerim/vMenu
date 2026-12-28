@@ -153,6 +153,7 @@ public sealed class Main : IScript
         PlayerNeverWanted.Toggle.Initialize();
         PlayerIntoxication.Initialize();
         PedKeepProps.Initialize();
+        PlateDefaults.Initialize();
         VehicleGodMode.Initialize();
         VehicleKeepClean.Initialize();
         AircraftWeapons.Initialize();

@@ -1,6 +1,7 @@
 using CitizenFX.Core;
 using CitizenFX.Core.Native;
 
+using vMenu.Enhanced.Data.VehicleData;
 using vMenu.Enhanced.MenuFramework;
 using vMenu.Enhanced.Localization;
 using vMenu.Enhanced.Menus.Vehicles.Appearance;
@@ -11,9 +12,6 @@ namespace vMenu.Enhanced.Menus.Vehicles.Sections;
 
 internal static class PlateSection
 {
-    // The game truncates anything longer, so there is no point letting more be typed.
-    private const int MaxPlateLength = 8;
-
     public static void Build(MenuBuilder menu)
     {
         menu.AddRange(Rows(menu));
@@ -48,7 +46,15 @@ internal static class PlateSection
                 {
                     if (SectionRows.Driven() is { } current)
                     {
+                        var text = API.GetVehicleNumberPlateText(current) ?? string.Empty;
+
                         API.SetVehicleNumberPlateTextIndex(current, changed.NewIndex);
+                        API.SetVehicleNumberPlateText(
+                            current,
+                            PlateFormats.ForNewStyle(changed.NewIndex, text, max => API.GetRandomIntInRange(0, max)));
+
+                        // The text row shows the plate, and a label is only rewritten on a refresh.
+                        menu.Refresh();
                     }
                 },
             },
@@ -66,8 +72,8 @@ internal static class PlateSection
 
         var typed = await UserInput.GetTextAsync(
             MenuText.Key(Loc.VehicleOptions.PlateTextPrompt),
-            MaxPlateLength,
-            current);
+            PlateFormats.PlateLength,
+            current.Trim());
 
         if (typed is null)
         {
@@ -79,7 +85,9 @@ internal static class PlateSection
             return;
         }
 
-        API.SetVehicleNumberPlateText(target, typed);
+        API.SetVehicleNumberPlateText(
+            target,
+            PlateFormats.ForTyped(API.GetVehicleNumberPlateTextIndex(target), typed));
 
         // The row carries the plate text as its label, and a label is only rewritten on a refresh.
         menu.ReplaceEntries(Rows(menu));
