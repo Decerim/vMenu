@@ -40,6 +40,12 @@ The row of button prompts in the bottom right of the screen, the one that tells 
 Everything else vMenu puts on screen changes with it as well, from notifications and text prompts to the speedometer and the box above the minimap.
 :::
 
+## Notifications through lation_ui
+
+When [`lation_ui`](https://lationscripts.com/docs/ui) is running on the server, vMenu sends its notifications there, and that resource decides how they look and where they sit. The skin no longer applies to them, and coloured text is shown in bold. Set the position with lation_ui's `lation:position:notify` convar.
+
+The resource folder has to be called `lation_ui`. If it is missing or stopped, vMenu draws the notifications itself.
+
 ## More skins than these seven
 
 vMenu's seven skins are not the end of it. Any resource on your server can hand vMenu a theme of its own, a CSS file that stays in that resource, and vMenu then treats it exactly like the seven above. The `Skin` setting accepts its name, and it is offered to your players the same way.
