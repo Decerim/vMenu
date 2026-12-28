@@ -80,11 +80,11 @@ public static class PlateFormats
 
     public static IReadOnlyList<PlateFormat> All { get; } =
     [
-        new("Florida County", " AAA111 "),
+        new("County", " AAA111 "),
         new("FWC", "AAA  111"),
-        new("Florida Sheriff", "   11111"),
-        new("Florida Sunshine State", "AAA  A11"),
-        new("Florida City", " AAA111 "),
+        new("Sheriff", "   11111"),
+        new("Sunshine State", "AAA  A11"),
+        new("City", " AAA111 "),
         new("FHP", "   1111 "),
         new("DOJ", "11111111"),
     ];
