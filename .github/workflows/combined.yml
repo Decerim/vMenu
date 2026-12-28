@@ -55,6 +55,12 @@ jobs:
         run: |
           git fetch origin --tags --force
 
+          # A fork has none of upstream's tags. Without them its first release would start over at 0.0.1
+          # and list every commit ever made, so it carries on from upstream's version instead.
+          if [ -z "$(git tag --list 'enhanced-v[0-9]*')" ]; then
+            git fetch https://github.com/TomGrobbe/vMenu 'refs/tags/enhanced-v*:refs/tags/enhanced-v*'
+          fi
+
           PREFIX='enhanced-v'
 
           bump_for() {
@@ -342,7 +348,15 @@ jobs:
           fetch-depth: 0
 
       - name: Fetch all tags
-        run: git fetch origin --tags --force
+        shell: bash
+        run: |
+          git fetch origin --tags --force
+
+          # A fork has none of upstream's tags. Without them its first release would start over at 0.0.1
+          # and list every commit ever made, so it carries on from upstream's version instead.
+          if [ -z "$(git tag --list 'enhanced-v[0-9]*')" ]; then
+            git fetch https://github.com/TomGrobbe/vMenu 'refs/tags/enhanced-v*:refs/tags/enhanced-v*'
+          fi
 
       - name: Download zips
         uses: actions/download-artifact@v4
@@ -490,6 +504,8 @@ jobs:
   publish-nuget:
     name: Publish NuGet packages
     needs: [plan, release]
+    # Only upstream may publish these packages, on a fork this could only ever fail.
+    if: github.repository == 'TomGrobbe/vMenu'
     runs-on: ubuntu-latest
 
     permissions:
@@ -519,6 +535,8 @@ jobs:
   publish-npm:
     name: Publish npm package
     needs: [plan, release]
+    # Only upstream may publish these packages, on a fork this could only ever fail.
+    if: github.repository == 'TomGrobbe/vMenu'
     runs-on: ubuntu-latest
 
     permissions:

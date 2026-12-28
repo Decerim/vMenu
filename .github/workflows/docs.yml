@@ -30,6 +30,8 @@ env:
 jobs:
   deploy:
     name: Build & publish docs
+    # Publishes to upstream's own docs site, which a fork has no token for.
+    if: github.repository == 'TomGrobbe/vMenu'
     runs-on: ubuntu-latest
     defaults:
       run:
