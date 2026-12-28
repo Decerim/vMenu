@@ -198,8 +198,9 @@
 
   <!--
     Ships the same .example files a clean server writes on its first start, so an owner can set up
-    permissions and settings before ever starting it. Only the .example files: a real
-    permissions.cfg or configuration.cfg in the output would overwrite an owner's own on deploy.
+    permissions and settings before ever starting it. This only ever generates the .example files.
+    This fork's own permissions.cfg and configuration.cfg live in assets/shared/config/ and are
+    copied by CopyResourceConfigFiles above, so a deploy puts those on the server.
   -->
   <ItemGroup Condition="'$(IsResourceRootProject)' == 'true'">
     <ConfigExampleInput Include="$(RepoRoot)src\Shared\vMenu.Enhanced.Data\**\*.cs"
