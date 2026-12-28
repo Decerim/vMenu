@@ -473,7 +473,7 @@ public sealed class SavedVehiclesMenu : MenuDefinition
             return;
         }
 
-        if (await VehicleSpawning.SpawnAsync(appearance.ModelHash) is not { } spawned)
+        if (await VehicleSpawning.SpawnAsync(appearance.ModelHash, issuePlate: false) is not { } spawned)
         {
             Notifications.Error(MenuText.Key(Loc.SavedVehicles.SpawnModelMissing, ("model", model)));
 
@@ -481,7 +481,7 @@ public sealed class SavedVehiclesMenu : MenuDefinition
         }
 
         var name = MenuText.Literal(entry.Vehicle.Name);
-        var differences = await VehicleAppearanceWriter.ApplyAsync(spawned, appearance);
+        var differences = await VehicleAppearanceWriter.ApplyAsync(spawned, await RavenPlates.ForSavedAsync(appearance));
 
         if (differences.Count == 0)
         {

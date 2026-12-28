@@ -206,6 +206,8 @@ internal static class VehiclePranks
 
             _replacement = replacement;
 
+            RavenPlates.Apply(replacement, model);
+
             Native.SetEntityAsMissionEntity(replacement, true, true);
 
             BullySpawnCleanup.TrackForCleanup(replacement, reportToServer: false);
